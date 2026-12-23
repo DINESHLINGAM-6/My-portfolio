@@ -112,18 +112,30 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
 
   const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
-  // Delivery phase (0 -> 0.52): ball races down the pitch straight into the stumps
+  // Delivery phase (0 -> 0.52): ball starts near the BOWLER (bottom foreground of the pitch),
+  // bounces on a good length, and races straight INTO the far stumps at the top!
   const deliveryT = Math.min(progress / 0.52, 1);
+  const deliveryEase = easeOutCubic(deliveryT);
   // Impact / shatter phase (0.52 -> 1.0): stumps fly apart, bails launch, shockwave bursts, About rises!
   const impactT = Math.min(Math.max((progress - 0.52) / 0.34, 0), 1);
   const impactEase = easeOutCubic(impactT);
   const isBowled = progress >= 0.52;
 
-  // Ball motion
-  const ballScale = 0.58 + easeOutCubic(deliveryT) * 0.48 - impactEase * 0.08;
-  const ballY = (1 - easeOutCubic(deliveryT)) * -44 + impactEase * -12;
+  // Ball perspective motion: BIG in the bowler's hand at bottom (y = +300px),
+  // slight arc bounce at mid-pitch, shrinking naturally to hit middle stump (y = 0px)
+  const bounceArc = Math.sin(deliveryT * Math.PI) * -28; // natural airborne parabola
+  const ballScale = 1.24 - deliveryEase * 0.44 - impactEase * 0.1; // 1.24 -> 0.80 -> 0.70
+  const ballX = Math.sin(deliveryT * Math.PI) * 26; // subtle out-swing curve!
+  const ballY = (1 - deliveryEase) * 290 + bounceArc - impactEase * 12;
   const ballRotate = progress * 720;
   const stadiumZoom = 1 + progress * 0.07;
+
+  // Pitch bounce ripple peaking around mid-delivery (progress ~ 0.33)
+  const bounceT = Math.min(Math.max((progress - 0.25) / 0.18, 0), 1);
+  const bounceVisible = bounceT > 0 && bounceT < 1;
+
+  // Trajectory guide opacity (visible at bowler end, fades out as ball arrives)
+  const guideOpacity = Math.max(0, 1 - deliveryT * 1.4);
 
   // About card reveals crisply RIGHT AFTER impact (never ghostly behind the pitch!)
   const cardT = easeOutCubic(Math.min(Math.max((progress - 0.48) / 0.38, 0), 1));
@@ -459,7 +471,54 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
               </g>
             </svg>
 
-            {/* Interactive Bowling Cricket Ball (races straight into the middle stump!) */}
+            {/* Dashed Delivery Trajectory Guide (from Bowler's End straight to Stumps) */}
+            {guideOpacity > 0.02 && (
+              <svg
+                viewBox="0 0 260 360"
+                className="pointer-events-none absolute top-[110px] left-1/2 z-0 h-[320px] w-[260px] -translate-x-1/2 overflow-visible"
+                style={{ opacity: guideOpacity }}
+                aria-hidden="true"
+              >
+                <path
+                  d="M130 330 Q176 180 130 30"
+                  fill="none"
+                  stroke={goldMode ? '#FFC400' : '#00E5FF'}
+                  strokeWidth="4"
+                  strokeDasharray="10 10"
+                  strokeLinecap="round"
+                />
+                <polygon
+                  points="130,14 120,34 140,34"
+                  fill={goldMode ? '#FFC400' : '#00E5FF'}
+                />
+                <text
+                  x="130"
+                  y="354"
+                  textAnchor="middle"
+                  fill={goldMode ? '#FFE066' : '#BAE6FD'}
+                  fontSize="11"
+                  fontWeight="700"
+                  fontFamily="JetBrains Mono, monospace"
+                >
+                  BOWLER&apos;S END // SCROLL DOWN
+                </text>
+              </svg>
+            )}
+
+            {/* Pitch Good-Length Bounce Ring */}
+            {bounceVisible && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-[210px] left-1/2 z-10 h-10 w-24 -translate-x-1/2 rounded-full border-2"
+                style={{
+                  borderColor: goldMode ? '#FFC400' : '#00E5FF',
+                  opacity: 1 - bounceT,
+                  transform: `translate(-50%, 0) scale(${(0.5 + bounceT * 1.4).toFixed(2)})`,
+                }}
+              />
+            )}
+
+            {/* Interactive Bowling Cricket Ball (starts at BOWLER'S END, swings & smashes the stumps!) */}
             <div
               onPointerDown={handleBallPointerDown}
               onPointerMove={handleBallPointerMove}
@@ -474,11 +533,11 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
                   scrollToStageProgress(isBowled ? 0 : 1);
                 }
               }}
-              aria-label="Interactive cricket ball: scroll or drag down to bowl into the stumps and reveal About; up to rewind to Skills"
+              aria-label="Interactive cricket ball: scroll or drag up from the bowler's end to bowl into the stumps and reveal About"
               title="Scroll, click, or drag the ball to bowl the stumps!"
               className="relative z-20 flex h-24 w-24 cursor-grab items-center justify-center active:cursor-grabbing sm:h-28 sm:w-28"
               style={{
-                transform: `translate3d(${(parallax.x * 0.35).toFixed(1)}px, ${ballY.toFixed(1)}px, 0) scale(${ballScale.toFixed(3)})`,
+                transform: `translate3d(${(ballX + parallax.x * 0.3).toFixed(1)}px, ${ballY.toFixed(1)}px, 0) scale(${ballScale.toFixed(3)})`,
               }}
             >
               {/* Aura */}
