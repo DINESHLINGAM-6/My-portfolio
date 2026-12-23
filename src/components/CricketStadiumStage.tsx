@@ -46,7 +46,7 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
       aria-labelledby="about-heading"
       onMouseMove={handleMove}
       onMouseLeave={resetMove}
-      className="relative overflow-hidden px-5 pt-16 pb-28 sm:px-8 lg:pt-20 lg:pb-36"
+      className="relative scroll-mt-[84px] overflow-hidden px-5 pt-20 pb-28 sm:px-8 lg:pt-24 lg:pb-36"
       style={{
         background: goldMode
           ? 'linear-gradient(180deg, #0D0900 0%, #1F1600 42%, #0B0800 100%)'
@@ -263,14 +263,29 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
         >
           {/* Floating emblem tag */}
           <span
-            className="mb-3 rounded-full border-2 border-black px-3.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-black shadow-[3px_3px_0_#000]"
+            className="mb-8 rounded-full border-2 border-black px-3.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-black shadow-[3px_3px_0_#000]"
             style={{ backgroundColor: goldMode ? '#FFC400' : '#FFFFFF' }}
           >
             {goldMode ? 'MATCH MODE // GOLD SPELL' : 'NIGHT MATCH // CHENNAI'}
           </span>
 
-          {/* Stitched 3D Cricket Ball with Gold Mode Flame Trails & Rising Sparks */}
-          <div className="relative flex h-40 w-40 items-center justify-center sm:h-48 sm:w-48">
+          {/* Stitched 3D Cricket Ball flanked by glowing LED Stumps */}
+          <div className="relative flex items-end justify-center gap-6 sm:gap-10">
+            {/* Left/Far Mini LED Stumps (always visible beside the hero ball!) */}
+            <svg
+              viewBox="0 0 80 120"
+              className="hidden h-24 w-16 shrink-0 drop-shadow-[0_10px_20px_rgba(0,0,0,0.65)] sm:block"
+              aria-hidden="true"
+            >
+              <rect x="14" y="20" width="11" height="96" rx="4" fill={goldMode ? '#FFE08A' : '#F3D6A1'} stroke="#000" strokeWidth="3" />
+              <rect x="34" y="20" width="11" height="96" rx="4" fill={goldMode ? '#FFE08A' : '#F3D6A1'} stroke="#000" strokeWidth="3" />
+              <rect x="54" y="20" width="11" height="96" rx="4" fill={goldMode ? '#FFE08A' : '#F3D6A1'} stroke="#000" strokeWidth="3" />
+              {/* Glowing LED bails */}
+              <rect x="12" y="12" width="26" height="9" rx="4" fill={bailGlow} stroke="#000" strokeWidth="2.5" />
+              <rect x="42" y="12" width="26" height="9" rx="4" fill={bailGlow} stroke="#000" strokeWidth="2.5" />
+            </svg>
+
+            <div className="relative flex h-40 w-40 items-center justify-center sm:h-48 sm:w-48">
             {/* Aura */}
             <div
               aria-hidden="true"
@@ -338,6 +353,25 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
 
               {/* Specular glossy studio highlight */}
               <ellipse cx="68" cy="60" rx="22" ry="12" transform="rotate(-32 68 60)" fill="#FFFFFF" fillOpacity="0.34" />
+            </svg>
+            </div>
+
+            {/* Right Cricket Bat Silhouette Accent (always visible beside the hero ball!) */}
+            <svg
+              viewBox="0 0 80 120"
+              className="hidden h-24 w-16 shrink-0 rotate-[18deg] drop-shadow-[0_10px_20px_rgba(0,0,0,0.65)] sm:block"
+              aria-hidden="true"
+            >
+              {/* Handle */}
+              <rect x="33" y="6" width="14" height="36" rx="5" fill="#111" stroke="#000" strokeWidth="3" />
+              <line x1="33" y1="16" x2="47" y2="16" stroke={bailGlow} strokeWidth="2.5" />
+              <line x1="33" y1="24" x2="47" y2="24" stroke={bailGlow} strokeWidth="2.5" />
+              <line x1="33" y1="32" x2="47" y2="32" stroke={bailGlow} strokeWidth="2.5" />
+              {/* Blade */}
+              <rect x="20" y="38" width="40" height="74" rx="8" fill={goldMode ? '#FFE08A' : '#E5C48D'} stroke="#000" strokeWidth="3" />
+              <line x1="40" y1="42" x2="40" y2="108" stroke="rgba(0,0,0,0.22)" strokeWidth="2.5" />
+              {/* Bold stripe sticker */}
+              <rect x="24" y="60" width="32" height="18" rx="3" fill={goldMode ? '#1A1200' : '#2B47FF'} stroke="#000" strokeWidth="2" />
             </svg>
           </div>
 

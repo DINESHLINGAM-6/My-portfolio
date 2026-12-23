@@ -47,7 +47,7 @@ html.gold-mode {
     background: var(--brand-ink);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+    scroll-padding-top: 90px;
   }
 
   body {

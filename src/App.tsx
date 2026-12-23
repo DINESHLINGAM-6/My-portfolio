@@ -137,7 +137,7 @@ export default function App() {
             {/* Center-Right Navigation */}
             <nav
               aria-label="Primary navigation"
-              className="hidden flex-1 items-center justify-end gap-6 pr-8 md:flex lg:gap-8"
+              className="hidden flex-1 items-center justify-end gap-4 pr-5 md:flex lg:gap-8 lg:pr-8"
             >
               {navItems.map((item) => {
                 const isActive = activeSection === item.id;
@@ -166,7 +166,7 @@ export default function App() {
             {/* Far-Right Divided CTA Cell */}
             <a
               href="#contact"
-              className="font-condensed hidden shrink-0 items-center justify-center border-l border-black px-8 text-[1.55rem] font-extrabold uppercase tracking-wide text-black transition hover:bg-black hover:text-[var(--brand-bg)] md:flex lg:px-10"
+              className="font-condensed hidden shrink-0 items-center justify-center border-l border-black px-5 text-[1.45rem] font-extrabold uppercase tracking-wide text-black transition hover:bg-black hover:text-[var(--brand-bg)] md:flex lg:px-10 lg:text-[1.55rem]"
             >
               <RollText text="LET'S TALK" hoverText="HIRE ME!" />
             </a>
