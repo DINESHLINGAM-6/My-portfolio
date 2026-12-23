@@ -70,9 +70,14 @@ function StablePayGraphic({ color }: { color: string }) {
         <rect x="200" y="200" width="24" height="52" />
         <rect x="232" y="226" width="20" height="26" />
       </g>
+      {/* Animated cyan QR scanner laser beam */}
+      <rect className="qr-laser" x="72" y="80" width="196" height="6" rx="3" fill={color} fillOpacity="0.9" />
       <rect x="310" y="84" width="186" height="78" rx="14" fill="#141418" stroke={color} strokeWidth="3" />
       <text x="330" y="114" fill={color} fontSize="13" fontFamily="JetBrains Mono, monospace">RAIL 01</text>
       <text x="330" y="144" fill="#FFFFFF" fontSize="22" fontWeight="700" fontFamily="Alumni Sans, sans-serif">UPI QR + KYC</text>
+
+      {/* Animated connecting flow line from Rail -> Contract */}
+      <line x1="403" y1="162" x2="403" y2="192" stroke={color} strokeWidth="4" strokeDasharray="6 6" className="packet-flow" />
 
       <rect x="310" y="192" width="186" height="78" rx="14" fill={color} />
       <text x="330" y="222" fill="#000" fontSize="13" fontFamily="JetBrains Mono, monospace">CONTRACT</text>
@@ -88,7 +93,7 @@ function FoodTraceGraphic({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 560 440" className="h-full w-full" aria-hidden="true">
       <rect width="560" height="440" fill="#0b0e0c" />
-      <line x1="90" y1="205" x2="470" y2="205" stroke={color} strokeWidth="6" strokeDasharray="10 10" />
+      <line x1="90" y1="205" x2="470" y2="205" stroke={color} strokeWidth="6" strokeDasharray="10 10" className="packet-flow" />
       {[
         { x: 52, n: '01', t: 'FARM' },
         { x: 176, n: '02', t: 'TRANSIT' },
@@ -112,7 +117,7 @@ function PulmoTrackGraphic({ color }: { color: string }) {
     <svg viewBox="0 0 560 440" className="h-full w-full" aria-hidden="true">
       <rect width="560" height="440" fill="#0f0e0a" />
       <rect x="50" y="64" width="460" height="168" rx="18" fill="#18160f" stroke={color} strokeWidth="4" />
-      <path d="M84 156 L142 156 L168 102 L198 202 L226 136 L252 156 L308 156 L338 92 L370 206 L400 138 L428 156 L476 156" fill="none" stroke={color} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M84 156 L142 156 L168 102 L198 202 L226 136 L252 156 L308 156 L338 92 L370 206 L400 138 L428 156 L476 156" fill="none" stroke={color} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" className="ecg-pulse" />
       <rect x="50" y="260" width="140" height="114" rx="14" fill={color} />
       <text x="120" y="312" textAnchor="middle" fill="#000" fontFamily="Alumni Sans, sans-serif" fontSize="26" fontWeight="800">AIR ALERTS</text>
       <text x="120" y="342" textAnchor="middle" fill="#000" fontFamily="JetBrains Mono, monospace" fontSize="12">POLLUTION</text>
@@ -161,11 +166,13 @@ function FlowerHookGraphic({ color }: { color: string }) {
     <svg viewBox="0 0 560 440" className="h-full w-full" aria-hidden="true">
       <rect width="560" height="440" fill="#120b10" />
       <g transform="translate(280, 178)">
-        <circle cx="0" cy="-64" r="46" fill={color} stroke="#000" strokeWidth="4" />
-        <circle cx="60" cy="-20" r="46" fill="#FFF" stroke="#000" strokeWidth="4" />
-        <circle cx="38" cy="52" r="46" fill={color} stroke="#000" strokeWidth="4" />
-        <circle cx="-38" cy="52" r="46" fill="#FFF" stroke="#000" strokeWidth="4" />
-        <circle cx="-60" cy="-20" r="46" fill={color} stroke="#000" strokeWidth="4" />
+        <g className="petal-spin">
+          <circle cx="0" cy="-64" r="46" fill={color} stroke="#000" strokeWidth="4" />
+          <circle cx="60" cy="-20" r="46" fill="#FFF" stroke="#000" strokeWidth="4" />
+          <circle cx="38" cy="52" r="46" fill={color} stroke="#000" strokeWidth="4" />
+          <circle cx="-38" cy="52" r="46" fill="#FFF" stroke="#000" strokeWidth="4" />
+          <circle cx="-60" cy="-20" r="46" fill={color} stroke="#000" strokeWidth="4" />
+        </g>
         <circle cx="0" cy="0" r="32" fill="#F6DB44" stroke="#000" strokeWidth="4" />
       </g>
       <rect x="64" y="308" width="432" height="72" rx="14" fill="#FFFFFF" />

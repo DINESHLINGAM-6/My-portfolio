@@ -447,7 +447,77 @@ html[data-reduced-motion="true"] .gold-beam {
 @media (prefers-reduced-motion: reduce) {
   .theme-wave-overlay,
   .theme-ring-pulse,
+  .theme-spark,
+  .work-bg-marquee,
+  .qr-laser,
+  .packet-flow,
+  .ecg-pulse,
+  .petal-spin,
+  .live-dot {
+    animation: none !important;
+    display: initial;
+  }
+  .theme-wave-overlay,
+  .theme-ring-pulse,
   .theme-spark {
     display: none !important;
   }
+}
+
+/* Mind-blowing Work showcase live preview animations */
+@keyframes workBgMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes qrLaserScan {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(176px); }
+}
+
+@keyframes packetFlowDash {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ecgDraw {
+  0% { stroke-dashoffset: 680; opacity: 0.4; }
+  45% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0.9; }
+}
+
+@keyframes petalSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes liveBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.work-bg-marquee {
+  animation: workBgMarquee 26s linear infinite;
+}
+
+.qr-laser {
+  animation: qrLaserScan 2.6s ease-in-out infinite;
+}
+
+.packet-flow {
+  animation: packetFlowDash 1.4s linear infinite;
+}
+
+.ecg-pulse {
+  stroke-dasharray: 680;
+  animation: ecgDraw 3.2s ease-in-out infinite;
+}
+
+.petal-spin {
+  animation: petalSpin 18s linear infinite;
+  transform-origin: 0px 0px;
+}
+
+.live-dot {
+  animation: liveBlink 1.3s ease-in-out infinite;
 }

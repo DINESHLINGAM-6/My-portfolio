@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Copy,
   Check,
   Download,
-  ExternalLink,
   Github,
   Linkedin,
   Mail,
@@ -17,7 +15,6 @@ import {
   ABOUT_MARQUEE_ITEMS,
   EXPERIENCES,
   PROFILE,
-  PROJECT_FILTERS,
   PROJECTS,
   THEMES,
   type ProjectCategory,
@@ -27,7 +24,7 @@ import {
 import { LogoMark } from './components/LogoMark';
 import { RollText } from './components/RollText';
 import { HeroCharacterSlot } from './components/HeroCharacterSlot';
-import { ProjectVisual } from './components/ProjectVisual';
+import { WorkShowcase } from './components/WorkShowcase';
 import { SkillsLanyardRail } from './components/SkillsLanyardRail';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { ContactForm } from './components/ContactForm';
@@ -110,18 +107,10 @@ export default function App() {
   }, [activeFilter]);
 
   const safeIndex = slideIndex >= filteredProjects.length ? 0 : slideIndex;
-  const activeProject = filteredProjects[safeIndex] ?? PROJECTS[0];
 
   const handleFilterChange = (cat: ProjectCategory) => {
     setActiveFilter(cat);
     setSlideIndex(0);
-  };
-
-  const goPrev = () => {
-    setSlideIndex((prev) => (prev - 1 + filteredProjects.length) % filteredProjects.length);
-  };
-  const goNext = () => {
-    setSlideIndex((prev) => (prev + 1) % filteredProjects.length);
   };
 
   const handleCopyCredit = async () => {
@@ -365,274 +354,17 @@ export default function App() {
             </div>
           </section>
 
-          {/* C. WORK SECTION — Horizon hills + giant peeking WORK + split 2-column carousel */}
-          <section
-            id="work"
-            aria-labelledby="work-heading"
-            className="relative overflow-hidden border-b border-black py-20 lg:py-24"
-          >
-            {/* Graphic rolling landscape hills behind lower half */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 1440 320"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute right-0 bottom-0 left-0 h-[260px] w-full"
-            >
-              <path
-                d="M0 150 Q320 60 660 155 T1440 120 L1440 320 L0 320 Z"
-                fill={activeTheme.hillA}
-                stroke="#000"
-                strokeWidth="3"
-              />
-              <path
-                d="M0 210 Q420 135 840 215 T1440 185 L1440 320 L0 320 Z"
-                fill={activeTheme.hillB}
-                stroke="#000"
-                strokeWidth="3"
-              />
-              <path
-                d="M0 265 Q520 225 1020 272 T1440 245 L1440 320 L0 320 Z"
-                fill={activeTheme.hillC}
-                stroke="#000"
-                strokeWidth="3"
-              />
-            </svg>
-
-            {/* Giant peeking white condensed WORK title */}
-            <h2
-              id="work-heading"
-              aria-label="Work"
-              className="font-condensed pointer-events-none absolute top-4 right-8 text-[clamp(5.2rem,14vw,12rem)] leading-none font-extrabold uppercase tracking-tight text-white/95 select-none lg:right-16"
-            >
-              WORK
-            </h2>
-
-            <div className="relative z-10 mx-auto max-w-[1220px] px-5 pt-10 sm:px-8">
-              {/* Filter pills & quick jump row */}
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-                <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
-                  {PROJECT_FILTERS.map((f) => {
-                    const active = activeFilter === f;
-                    return (
-                      <button
-                        key={f}
-                        type="button"
-                        onClick={() => handleFilterChange(f)}
-                        aria-pressed={active}
-                        className={`cursor-pointer rounded-full border-2 border-black px-4 py-1 font-condensed text-lg font-bold uppercase tracking-wide transition ${
-                          active
-                            ? 'bg-black text-white shadow-[3px_3px_0_rgba(255,255,255,0.6)]'
-                            : 'bg-white text-black hover:-translate-y-0.5'
-                        }`}
-                      >
-                        {f}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Quick project code jumpers (1-5) so recruiters scan all 5 immediately */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {filteredProjects.map((p, idx) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => setSlideIndex(idx)}
-                      className={`cursor-pointer rounded border-2 border-black px-2.5 py-0.5 font-mono text-[11px] font-bold transition ${
-                        idx === safeIndex
-                          ? 'bg-black text-white'
-                          : 'bg-white/85 text-black hover:bg-white'
-                      }`}
-                    >
-                      0{p.order} {p.code}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Signature Split 2-Column Carousel Card */}
-              <div className="relative">
-                {/* Floating semicircular black edge arrows */}
-                {filteredProjects.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={goPrev}
-                      aria-label="Previous project"
-                      className="hidden cursor-pointer items-center justify-center rounded-r-full border-2 border-l-0 border-black bg-black text-white transition hover:bg-white hover:text-black lg:absolute lg:top-1/2 lg:-left-12 lg:z-30 lg:flex lg:h-20 lg:w-12 lg:-translate-y-1/2"
-                    >
-                      <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={goNext}
-                      aria-label="Next project"
-                      className="hidden cursor-pointer items-center justify-center rounded-l-full border-2 border-r-0 border-black bg-black text-white transition hover:bg-white hover:text-black lg:absolute lg:top-1/2 lg:-right-12 lg:z-30 lg:flex lg:h-20 lg:w-12 lg:-translate-y-1/2"
-                    >
-                      <ArrowRight className="h-5 w-5" aria-hidden="true" />
-                    </button>
-                  </>
-                )}
-
-                <article
-                  key={activeProject.id}
-                  className="animate-slide-reveal grid overflow-hidden rounded-[26px] border-[3px] border-black bg-black shadow-[10px_10px_0_#000] lg:grid-cols-[0.94fr_1.06fr]"
-                >
-                  {/* Left Info Panel: black top code banner + frosted colored bottom */}
-                  <div
-                    className="flex flex-col justify-between backdrop-blur-md"
-                    style={{ backgroundColor: activeProject.tintRgba }}
-                  >
-                    {/* Solid black top header with giant white Gasoek One 3-letter code */}
-                    <div className="flex items-center justify-between bg-black px-6 py-5 sm:px-8">
-                      <span className="font-heavy text-[clamp(3.6rem,6vw,5.4rem)] leading-none tracking-tight text-white">
-                        {activeProject.code}
-                      </span>
-                      <span
-                        className="rounded border px-2.5 py-1 font-mono text-xs font-bold uppercase"
-                        style={{
-                          borderColor: activeProject.badgeHex,
-                          color: activeProject.badgeHex,
-                        }}
-                      >
-                        0{activeProject.order} / 05
-                      </span>
-                    </div>
-
-                    <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
-                      <div>
-                        <p className="font-condensed text-xs font-bold uppercase tracking-[0.16em] text-black/75">
-                          Project
-                        </p>
-                        <h3 className="font-condensed text-[clamp(2.4rem,4vw,3.3rem)] leading-[0.94] font-extrabold uppercase tracking-tight text-black">
-                          {activeProject.title}
-                        </h3>
-
-                        {/* Hairline rule with downward black triangles above tech tags */}
-                        <div className="my-4">
-                          <div className="flex flex-wrap gap-6 px-2">
-                            <span className="pin-tri-down" aria-hidden="true" />
-                            <span className="pin-tri-down" aria-hidden="true" />
-                            <span className="pin-tri-down" aria-hidden="true" />
-                            <span className="pin-tri-down hidden sm:block" aria-hidden="true" />
-                          </div>
-                          <div className="h-[1.5px] w-full bg-black" />
-                          <div className="mt-2.5 flex flex-wrap gap-1.5">
-                            {activeProject.tech.map((t) => (
-                              <span
-                                key={t}
-                                className="rounded border border-black bg-white/80 px-2 py-0.5 font-mono text-[11px] font-semibold text-black"
-                              >
-                                {t}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-
-                        <p className="text-sm leading-relaxed font-medium text-black">
-                          {activeProject.summary}
-                        </p>
-
-                        <div className="mt-4 space-y-1.5 text-xs text-black/90">
-                          <p>
-                            <strong className="font-condensed text-sm uppercase tracking-wider">Problem: </strong>
-                            {activeProject.problem}
-                          </p>
-                          <p className="flex flex-wrap items-center gap-1.5">
-                            <strong className="font-condensed text-sm uppercase tracking-wider">My Role:</strong>
-                            {activeProject.roleIsPlaceholder ? (
-                              <span className="placeholder-pill">{activeProject.role}</span>
-                            ) : (
-                              <span>{activeProject.role}</span>
-                            )}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Bottom action row + counter */}
-                      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black pt-4">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedProject(activeProject)}
-                            className="inline-flex cursor-pointer items-center overflow-hidden rounded border-2 border-black bg-white font-condensed text-lg font-extrabold uppercase tracking-wide text-black transition hover:bg-black hover:text-white"
-                          >
-                            <span className="flex h-9 w-9 items-center justify-center border-r-2 border-black">
-                              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                            </span>
-                            <span className="px-3.5">View Work</span>
-                          </button>
-
-                          <a
-                            href={activeProject.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-10 items-center gap-1.5 rounded border-2 border-black bg-black px-3 font-mono text-xs font-semibold text-white hover:opacity-85"
-                          >
-                            <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                            Repo
-                          </a>
-
-                          {activeProject.liveUrl && !activeProject.liveIsPlaceholder && (
-                            <a
-                              href={activeProject.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex h-10 items-center gap-1 rounded border-2 border-black bg-white px-3 font-mono text-xs font-semibold text-black hover:bg-neutral-100"
-                            >
-                              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                              Live
-                            </a>
-                          )}
-
-                          {activeProject.liveIsPlaceholder && (
-                            <span className="placeholder-pill">Live: {activeProject.liveUrl}</span>
-                          )}
-                        </div>
-
-                        <span className="font-heavy text-xl text-black">
-                          {safeIndex + 1}/{filteredProjects.length}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Right Media Panel (click opens full case study) */}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(activeProject)}
-                    aria-label={`Open case study for ${activeProject.title}`}
-                    className="group relative block h-full min-h-[290px] w-full cursor-pointer border-t-[3px] border-black bg-[#09090b] text-left lg:border-t-0 lg:border-l-[3px]"
-                  >
-                    <ProjectVisual
-                      project={activeProject}
-                      className="h-full w-full transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  </button>
-                </article>
-
-                {/* Mobile prev/next arrows */}
-                {filteredProjects.length > 1 && (
-                  <div className="mt-4 flex justify-center gap-4 lg:hidden">
-                    <button
-                      type="button"
-                      onClick={goPrev}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-full border-2 border-black bg-black px-5 py-2 font-condensed text-lg font-bold uppercase text-white"
-                    >
-                      <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Prev
-                    </button>
-                    <button
-                      type="button"
-                      onClick={goNext}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-full border-2 border-black bg-black px-5 py-2 font-condensed text-lg font-bold uppercase text-white"
-                    >
-                      Next <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-          </section>
+          {/* C. WORK SECTION — Awwwards-grade 3D Collectible Deck + Live Canvas Pixel-Matrix Resolve */}
+          <WorkShowcase
+            projects={filteredProjects}
+            allProjectsCount={PROJECTS.length}
+            activeFilter={activeFilter}
+            onFilterChange={handleFilterChange}
+            activeIndex={safeIndex}
+            onSelectIndex={setSlideIndex}
+            onOpenCaseStudy={setSelectedProject}
+            themeConfig={activeTheme}
+          />
 
           {/* D. SKILLS SECTION — Hanging metallic lanyard rail with swinging cards */}
           <section
