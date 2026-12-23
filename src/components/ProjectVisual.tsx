@@ -118,12 +118,12 @@ function PulmoTrackGraphic({ color }: { color: string }) {
       <text x="120" y="342" textAnchor="middle" fill="#000" fontFamily="JetBrains Mono, monospace" fontSize="12">POLLUTION</text>
 
       <rect x="210" y="260" width="140" height="114" rx="14" fill="#FFFFFF" />
-      <text x="280" y="312" textAnchor="middle" fill="#000" fontFamily="Alumni Sans, sans-serif" fontSize="26" fontWeight="800">COUGH + SpO2</text>
-      <text x="280" y="342" textAnchor="middle" fill="#000" fontFamily="JetBrains Mono, monospace" fontSize="12">GOOGLE FIT</text>
+      <text x="280" y="312" textAnchor="middle" fill="#000" fontFamily="Alumni Sans, sans-serif" fontSize="24" fontWeight="800">VISITS &amp; LOGS</text>
+      <text x="280" y="342" textAnchor="middle" fill="#000" fontFamily="JetBrains Mono, monospace" fontSize="11">REPORTS + TIMELINE</text>
 
       <rect x="370" y="260" width="140" height="114" rx="14" fill="#18160f" stroke="#FFF" strokeWidth="3" />
-      <text x="440" y="312" textAnchor="middle" fill={color} fontFamily="Alumni Sans, sans-serif" fontSize="26" fontWeight="800">GEMINI CHAT</text>
-      <text x="440" y="342" textAnchor="middle" fill="#FFF" fontFamily="JetBrains Mono, monospace" fontSize="12">REPORT Q&amp;A</text>
+      <text x="440" y="312" textAnchor="middle" fill={color} fontFamily="Alumni Sans, sans-serif" fontSize="24" fontWeight="800">AGNO + GEMINI</text>
+      <text x="440" y="342" textAnchor="middle" fill="#FFF" fontFamily="JetBrains Mono, monospace" fontSize="11">PDF AI AGENT</text>
     </svg>
   );
 }
