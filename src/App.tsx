@@ -301,15 +301,6 @@ export default function App() {
                         </span>
                         <span className="px-5">View Work</span>
                       </a>
-
-                      <a
-                        href={PROFILE.resumePath}
-                        download={PROFILE.resumeFileName}
-                        className="inline-flex h-11 items-center gap-2 rounded-lg border border-black bg-black px-5 font-condensed text-xl font-bold uppercase tracking-wide text-white shadow-[4px_4px_0_rgba(0,0,0,0.3)] transition hover:-translate-y-0.5"
-                      >
-                        <Download className="h-4 w-4" aria-hidden="true" />
-                        Download Resume
-                      </a>
                     </div>
 
                     <div className="mt-6 flex flex-wrap items-center gap-2.5">
