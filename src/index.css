@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heavy: "Gasoek One", "Arial Black", sans-serif;
+  --font-condensed: "Alumni Sans", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --frame-size: 10px;
+  --brand-bg: #2b47ff;
+  --brand-bg-deep: #1b2ec2;
+  --brand-sky-1: #3b58ff;
+  --brand-sky-2: #526dff;
+  --brand-ink: #000000;
+  --brand-paper: #ffffff;
+  --brand-accent: #00e5ff;
+  --brand-wall-a: #0a1752;
+  --brand-wall-b: #10216e;
+  --brand-floor: #15803d;
+  --brand-floor-alt: #16a34a;
+  --brand-line: rgba(255, 255, 255, 0.72);
+  --brand-ball: #ffffff;
+  --brand-glow: rgba(43, 71, 255, 0.45);
+}
+
+html.gold-mode {
+  --brand-bg: #ffb000;
+  --brand-bg-deep: #c97f00;
+  --brand-sky-1: #ffbe26;
+  --brand-sky-2: #ffd15c;
+  --brand-ink: #000000;
+  --brand-paper: #fffdf5;
+  --brand-accent: #111111;
+  --brand-wall-a: #1a1200;
+  --brand-wall-b: #2b1d00;
+  --brand-floor: #2c2000;
+  --brand-floor-alt: #3c2b00;
+  --brand-line: rgba(255, 196, 0, 0.85);
+  --brand-ball: #ffc400;
+  --brand-glow: rgba(255, 176, 0, 0.55);
+}
+
+@layer base {
+  html {
+    background: var(--brand-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    margin: 0;
+    padding: var(--frame-size);
+    background: var(--brand-ink);
+    color: var(--brand-ink);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--brand-paper);
+    outline-offset: 2px;
+  }
+}
+
+/* Persistent 10px solid black viewport frame */
+.viewport-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  border: var(--frame-size) solid #000000;
+}
+
+.site-shell {
+  min-height: calc(100vh - var(--frame-size) * 2);
+  background: var(--brand-bg);
+  transition: background-color 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.font-heavy {
+  font-family: var(--font-heavy);
+}
+.font-condensed {
+  font-family: var(--font-condensed);
+}
+
+/* Stacked character-split hover roll (nav & CTA) */
+.roll-link {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1;
+  height: 1.05em;
+  align-items: center;
+}
+
+.roll-char {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.05em;
+}
+
+.roll-char-inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.roll-char-inner > span {
+  display: block;
+  height: 1.05em;
+  line-height: 1.05em;
+}
+
+.roll-link:hover .roll-char-inner,
+.roll-link:focus-visible .roll-char-inner {
+  transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll-char-inner {
+    transition: none !important;
+  }
+}
+
+html[data-reduced-motion="true"] .roll-char-inner {
+  transition: none !important;
+}
+
+/* Hanging lanyard card swing pivot */
+.lanyard-rail {
+  background: linear-gradient(
+    180deg,
+    #4b5563 0%,
+    #e5e7eb 24%,
+    #9ca3af 50%,
+    #1f2937 82%,
+    #030712 100%
+  );
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.lanyard-card-wrap {
+  transform-origin: center 54px;
+  transition: transform 280ms cubic-bezier(0.2, 0.9, 0.3, 1.25);
+  will-change: transform;
+}
+
+.lanyard-card-wrap:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.015) !important;
+}
+
+/* 3D Perspective Cube Stage (About section) */
+.cube-stage {
+  perspective: 1100px;
+  overflow: hidden;
+}
+
+.cube-room {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 240ms ease-out;
+}
+
+.cube-wall-back {
+  background-image: repeating-linear-gradient(
+    0deg,
+    var(--brand-wall-a) 0px,
+    var(--brand-wall-a) 28px,
+    var(--brand-wall-b) 28px,
+    var(--brand-wall-b) 56px
+  );
+}
+
+.cube-floor {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--brand-floor) 0px,
+      var(--brand-floor) 64px,
+      var(--brand-floor-alt) 64px,
+      var(--brand-floor-alt) 128px
+    );
+  transform: rotateX(72deg) translateY(-20%);
+  transform-origin: center bottom;
+}
+
+/* Continuous marquee strip */
+@keyframes marqueeSlide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 24s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+html[data-reduced-motion="true"] .marquee-track {
+  animation: none !important;
+}
+
+/* Triangle-pinned rule dividers */
+.pin-tri-down {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #000000;
+}
+
+.pin-tri-up {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 6px solid #000000;
+}
+
+/* Subtle pixel wipe transition when switching project slides */
+@keyframes slideReveal {
+  from {
+    opacity: 0.25;
+    transform: translateY(10px) scale(0.985);
+    filter: contrast(1.2);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: contrast(1);
+  }
+}
+
+.animate-slide-reveal {
+  animation: slideReveal 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-reduced-motion="true"] .animate-slide-reveal {
+  animation: none !important;
+}
+
+/* Hide scrollbars cleanly on draggable lanyard rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Gold mode rays */
+@keyframes beamShift {
+  0%, 100% {
+    transform: rotate(-12deg) translateX(-1%);
+  }
+  50% {
+    transform: rotate(-9deg) translateX(2%);
+  }
+}
+
+.gold-beam {
+  animation: beamShift 9s ease-in-out infinite;
+}
+
+html[data-reduced-motion="true"] .gold-beam {
+  animation: none !important;
+}
+
+/* Subtle placeholder badge */
+.placeholder-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.14rem 0.45rem;
+  border-radius: 4px;
+  border: 1.5px dashed #000000;
+  background: rgba(255, 255, 255, 0.65);
+  color: #000000;
+}
