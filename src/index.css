@@ -102,7 +102,9 @@ html[data-theme="midnight"] {
 
 .site-shell {
   min-height: calc(100vh - var(--frame-size) * 2);
-  background: var(--brand-bg);
+  background-color: var(--brand-bg);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 .font-heavy {
@@ -566,6 +568,16 @@ html[data-reduced-motion="true"] .gold-beam {
 
 .intro-fade-up {
   animation: introFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Premium editorial subtle noise & crisp button press feel */
+.hero-stat-chip {
+  box-shadow: 3px 3px 0 #000000;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.hero-stat-chip:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #000000;
 }
 
 .intro-curtain-exit {

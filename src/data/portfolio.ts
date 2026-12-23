@@ -107,12 +107,12 @@ export const PROFILE = {
   githubUrl: 'https://github.com/DINESHLINGAM-6',
   linkedinUrl: 'https://www.linkedin.com/in/dineshlingam-m-u-500849295/',
   email: 'lingamdinesh6@gmail.com',
-  resumePath: '/Dineshlingam-Resume.pdf',
+  resumePath: `${import.meta.env.BASE_URL}Dineshlingam-Resume.pdf`,
   resumeFileName: 'Dineshlingam-Resume.pdf',
   // Optional: set a Formspree endpoint (e.g. 'https://formspree.io/f/xxxxxx') to send contact messages directly.
   contactFormEndpoint: '',
-  // Custom 3D character render generated from Dineshlingam's photo
-  avatarPath: '/avatar.jpg',
+  // Custom adult 3D character render generated from Dineshlingam's photo
+  avatarPath: `${import.meta.env.BASE_URL}avatar.jpg`,
 };
 
 export const PROJECT_FILTERS: ProjectCategory[] = ['All', 'Web', 'Blockchain', 'AI', 'DevOps'];
@@ -134,7 +134,7 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['React', 'TypeScript', 'Three.js', 'Node.js', 'Express', 'Supabase', 'Ethers.js', 'Hardhat', 'Socket.io'],
     repoUrl: 'https://github.com/madhan175/stable-pay',
     liveUrl: 'https://stable-pay-21.vercel.app',
-    screenshotPath: '/screenshots/stablepay.png',
+    screenshotPath: `${import.meta.env.BASE_URL}screenshots/stablepay.png`,
     screenshotAlt: 'StablePay 2.0 interface preview showing UPI-to-stablecoin QR payment, KYC verification, and Sepolia swap flow',
     highlights: [
       'Built for India Blockchain Forum — Drunix Hackathon with Citi (CHL-7007)',
@@ -159,7 +159,7 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Stacks', 'Clarity', 'Clarinet', 'Leather Wallet'],
     repoUrl: 'https://github.com/DINESHLINGAM-6/Food_Supply-Chain',
     liveUrl: 'https://drive.google.com/file/d/1WzDrXYHwIPeKnvQz5kV8rw7hdpq3pIA7/view?usp=drivesdk',
-    screenshotPath: '/screenshots/food-trace.png',
+    screenshotPath: `${import.meta.env.BASE_URL}screenshots/food-trace.png`,
     screenshotAlt: 'Blockchain Food Trace interface preview showing farm-to-table stages on Stacks',
     highlights: [
       'Clarity smart contract (supply-chain.clar) with Clarinet config & tests on Stacks',
@@ -185,7 +185,7 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: 'https://github.com/DINESHLINGAM-6/Pulmo-track',
     liveUrl: '[URL]',
     liveIsPlaceholder: true,
-    screenshotPath: '/screenshots/pulmo-track.png',
+    screenshotPath: `${import.meta.env.BASE_URL}screenshots/pulmo-track.png`,
     screenshotAlt: 'Pulmo-Track dashboard preview showing pollution alerts, reports, doctor visits, timeline, and Gemini AI agent',
     highlights: [
       'React/Vite/shadcn/ui dashboard with Reports, Doctor Visits, Timeline, Settings & Pollution Alerts',
@@ -209,7 +209,7 @@ export const PROJECTS: ProjectItem[] = [
     categories: ['DevOps', 'Web'],
     tech: ['Python', 'Flask', 'Podman', 'SQLite', 'Docker', 'JavaScript', 'GitHub Webhooks'],
     repoUrl: 'https://github.com/DINESHLINGAM-6/AUTOPOD_INTELLIGENT_CONTAINER',
-    screenshotPath: '/screenshots/autopod.png',
+    screenshotPath: `${import.meta.env.BASE_URL}screenshots/autopod.png`,
     screenshotAlt: 'AutoPod dashboard preview showing GitHub webhook trigger, Podman container lifecycle manager, and SQLite logs',
     highlights: [
       'GitHub push webhook listener triggering automated Podman rebuild & redeploy cycles',
@@ -234,7 +234,7 @@ export const PROJECTS: ProjectItem[] = [
     tech: ['React', 'TypeScript', 'Vite', 'shadcn/ui', 'Tailwind CSS', 'EmailJS', 'Google Analytics'],
     repoUrl: 'https://github.com/DINESHLINGAM-6/crochet-craft',
     liveUrl: 'https://theflowerhook.com',
-    screenshotPath: '/screenshots/flower-hook.png',
+    screenshotPath: `${import.meta.env.BASE_URL}screenshots/flower-hook.png`,
     screenshotAlt: 'The Flower Hook storefront preview showcasing handmade crochet flowers, cart, and EmailJS checkout',
     highlights: [
       'Multi-page catalog with Categories, Search, Product Details, Favorites, Cart & Order Confirmation',

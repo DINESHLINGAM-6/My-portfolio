@@ -2,7 +2,7 @@ import { useRef, useState, type ChangeEvent, type MouseEvent } from 'react';
 import { Upload, X } from 'lucide-react';
 import { PROFILE, type ThemeId } from '../data/portfolio';
 
-const STORAGE_KEY = 'dinesh_editorial_avatar_v2';
+const STORAGE_KEY = 'dinesh_editorial_avatar_v3';
 
 interface HeroCharacterSlotProps {
   theme: ThemeId;
@@ -148,9 +148,12 @@ export function HeroCharacterSlot({ theme }: HeroCharacterSlotProps) {
 
           {/* Crisp Name Plate */}
           <div className="absolute right-3.5 bottom-3.5 left-3.5 flex items-center justify-between rounded-xl border-2 border-black bg-white px-3.5 py-2 shadow-[4px_4px_0_#000]">
-            <span className="font-heavy text-base tracking-wide text-black">
-              DINESH
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-full border border-black bg-emerald-400" aria-hidden="true" />
+              <span className="font-heavy text-base tracking-wide text-black">
+                DINESH
+              </span>
+            </div>
             <span
               className="rounded border border-black px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-black"
               style={{ backgroundColor: colors.a }}

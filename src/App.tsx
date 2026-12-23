@@ -279,6 +279,18 @@ export default function App() {
                       {PROFILE.pitch}
                     </p>
 
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      <span className="hero-stat-chip rounded-md border-2 border-black bg-white/95 px-2.5 py-1 font-mono text-[11px] font-bold text-black">
+                        SRM IST · &apos;27
+                      </span>
+                      <span className="hero-stat-chip rounded-md border-2 border-black bg-black px-2.5 py-1 font-mono text-[11px] font-bold text-white">
+                        5 Projects
+                      </span>
+                      <span className="hero-stat-chip rounded-md border-2 border-black bg-white/95 px-2.5 py-1 font-mono text-[11px] font-bold text-black">
+                        Chess &amp; Cricket
+                      </span>
+                    </div>
+
                     <div className="mt-6 flex flex-wrap items-center gap-3">
                       <a
                         href="#work"
@@ -305,7 +317,7 @@ export default function App() {
                         href={PROFILE.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded border border-black bg-white/85 px-3 py-1 font-mono text-xs font-semibold text-black hover:bg-white"
+                        className="hero-stat-chip inline-flex items-center gap-1.5 rounded-md border-2 border-black bg-white px-3.5 py-1.5 font-mono text-xs font-bold text-black"
                       >
                         <Github className="h-3.5 w-3.5" aria-hidden="true" />
                         GitHub
@@ -323,7 +335,7 @@ export default function App() {
                           href={PROFILE.linkedinUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded border border-black bg-white/85 px-3 py-1 font-mono text-xs font-semibold text-black hover:bg-white"
+                          className="hero-stat-chip inline-flex items-center gap-1.5 rounded-md border-2 border-black bg-white px-3.5 py-1.5 font-mono text-xs font-bold text-black"
                         >
                           <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
                           LinkedIn
@@ -342,7 +354,7 @@ export default function App() {
                           href={`mailto:${PROFILE.email}`}
                           aria-label={`Send email to ${PROFILE.email}`}
                           title={PROFILE.email}
-                          className="inline-flex items-center gap-1.5 rounded border border-black bg-white/85 px-3 py-1 font-mono text-xs font-semibold text-black hover:bg-white"
+                          className="hero-stat-chip inline-flex items-center gap-1.5 rounded-md border-2 border-black bg-white px-3.5 py-1.5 font-mono text-xs font-bold text-black"
                         >
                           <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                           Mail
