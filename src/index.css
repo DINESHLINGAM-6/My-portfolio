@@ -55,7 +55,7 @@ html.gold-mode {
     padding: var(--frame-size);
     background: var(--brand-ink);
     color: var(--brand-ink);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   :focus-visible {

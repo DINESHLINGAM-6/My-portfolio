@@ -60,12 +60,14 @@ export default function App() {
     const ids = ['work', 'skills', 'about', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.find((e) => e.isIntersecting);
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
         if (visible?.target.id) {
           setActiveSection(visible.target.id);
         }
       },
-      { rootMargin: '-30% 0px -55% 0px' }
+      { rootMargin: '-18% 0px -35% 0px', threshold: [0.1, 0.35, 0.6] }
     );
     ids.forEach((id) => {
       const el = document.getElementById(id);
