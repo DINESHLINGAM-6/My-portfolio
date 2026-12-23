@@ -19,8 +19,10 @@ import {
   PROFILE,
   PROJECT_FILTERS,
   PROJECTS,
+  THEMES,
   type ProjectCategory,
   type ProjectItem,
+  type ThemeId,
 } from './data/portfolio';
 import { LogoMark } from './components/LogoMark';
 import { RollText } from './components/RollText';
@@ -32,13 +34,19 @@ import { ContactForm } from './components/ContactForm';
 import { CricketStadiumStage } from './components/CricketStadiumStage';
 
 export default function App() {
-  const [goldMode, setGoldMode] = useState<boolean>(() => {
+  const [theme, setTheme] = useState<ThemeId>(() => {
     try {
-      return localStorage.getItem('dinesh_gold_mode') === 'true';
+      const saved = localStorage.getItem('dinesh_portfolio_theme');
+      if (saved === 'cobalt' || saved === 'gold' || saved === 'emerald' || saved === 'coral') {
+        return saved;
+      }
     } catch {
-      return false;
+      // ignore
     }
+    return 'cobalt';
   });
+  const activeTheme = THEMES.find((t) => t.id === theme) ?? THEMES[0];
+  const goldMode = theme === 'gold';
   const [activeSection, setActiveSection] = useState<string>('work');
   const [navOpen, setNavOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>('All');
@@ -46,15 +54,15 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [creditCopied, setCreditCopied] = useState(false);
 
-  // Sync Gold Mode class on <html>
+  // Sync active theme attribute on <html>
   useEffect(() => {
-    document.documentElement.classList.toggle('gold-mode', goldMode);
+    document.documentElement.dataset.theme = theme;
     try {
-      localStorage.setItem('dinesh_gold_mode', String(goldMode));
+      localStorage.setItem('dinesh_portfolio_theme', theme);
     } catch {
       // ignore
     }
-  }, [goldMode]);
+  }, [theme]);
 
   // Active section scroll-spy for flanking dots in header (• WORK •)
   useEffect(() => {
@@ -333,8 +341,8 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right Illustrated / Uploadable Portrait Slot */}
-              <HeroCharacterSlot goldMode={goldMode} />
+              {/* Right Illustrated / Custom 3D Character Portrait */}
+              <HeroCharacterSlot theme={theme} />
             </div>
           </section>
 
@@ -353,19 +361,19 @@ export default function App() {
             >
               <path
                 d="M0 150 Q320 60 660 155 T1440 120 L1440 320 L0 320 Z"
-                fill={goldMode ? '#9C6200' : '#1E8A4C'}
+                fill={activeTheme.hillA}
                 stroke="#000"
                 strokeWidth="3"
               />
               <path
                 d="M0 210 Q420 135 840 215 T1440 185 L1440 320 L0 320 Z"
-                fill={goldMode ? '#6B4300' : '#166E3B'}
+                fill={activeTheme.hillB}
                 stroke="#000"
                 strokeWidth="3"
               />
               <path
                 d="M0 265 Q520 225 1020 272 T1440 245 L1440 320 L0 320 Z"
-                fill={goldMode ? '#2B1B00' : '#0F172A'}
+                fill={activeTheme.hillC}
                 stroke="#000"
                 strokeWidth="3"
               />
@@ -629,7 +637,7 @@ export default function App() {
           </section>
 
           {/* E. ABOUT SECTION — Floodlit Night-Match Cricket Stadium + crisp white Jumbotron card */}
-          <CricketStadiumStage goldMode={goldMode}>
+          <CricketStadiumStage theme={theme}>
             <div className="mx-auto max-w-4xl overflow-hidden rounded-[22px] border-2 border-black bg-[var(--brand-paper)] shadow-[10px_10px_0_#000]">
               <div className="grid gap-5 p-5 sm:p-7 md:grid-cols-[0.68fr_1.32fr] md:items-center">
                 <div>
@@ -913,35 +921,49 @@ export default function App() {
         </footer>
       </div>
 
-      {/* Fixed Bottom Notch Pill Toggle (GOLD MODE) flush against the bottom frame */}
+      {/* Fixed Bottom Notch 4-Theme Multi-Color Selector Pill */}
       <div className="fixed bottom-[10px] left-1/2 z-60 -translate-x-1/2">
-        <button
-          type="button"
-          onClick={() => setGoldMode((g) => !g)}
-          role="switch"
-          aria-checked={goldMode}
-          aria-label="Toggle Gold Mode theme"
-          className="inline-flex cursor-pointer items-center gap-2.5 rounded-t-xl border-x border-t border-black bg-black px-4 py-1.5 text-white shadow-[0_-4px_14px_rgba(0,0,0,0.28)]"
+        <div
+          role="group"
+          aria-label="Choose color theme"
+          className="inline-flex items-center gap-1.5 rounded-t-xl border-x border-t border-black bg-black px-3 py-1.5 shadow-[0_-4px_14px_rgba(0,0,0,0.32)]"
         >
-          <span
-            className="font-condensed text-sm font-extrabold uppercase tracking-[0.14em]"
-            style={{ color: goldMode ? '#FFB000' : '#FFFFFF' }}
-          >
-            GOLD
+          <span className="mr-1 hidden font-condensed text-xs font-extrabold uppercase tracking-[0.14em] text-white/80 sm:inline">
+            THEME
           </span>
-          <span
-            aria-hidden="true"
-            className="relative inline-flex h-4 w-8 items-center rounded-full border border-white/40 bg-white/15 p-0.5 transition"
-          >
-            <span
-              className="h-2.5 w-2.5 rounded-full transition-transform duration-200"
-              style={{
-                backgroundColor: goldMode ? '#FFB000' : '#FFFFFF',
-                transform: goldMode ? 'translateX(14px)' : 'translateX(0px)',
-              }}
-            />
-          </span>
-        </button>
+          {THEMES.map((t) => {
+            const active = t.id === theme;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTheme(t.id)}
+                aria-pressed={active}
+                aria-label={`Switch to ${t.label} theme`}
+                title={`${t.label} Theme`}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2 py-0.5 transition"
+                style={{
+                  backgroundColor: active ? 'rgba(255,255,255,0.16)' : 'transparent',
+                  border: active ? `1.5px solid ${t.swatch}` : '1.5px solid transparent',
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 rounded-full border border-black"
+                  style={{
+                    backgroundColor: t.swatch,
+                    boxShadow: active ? `0 0 8px ${t.swatch}` : 'none',
+                  }}
+                />
+                {active && (
+                  <span className="font-condensed text-[11px] font-bold uppercase tracking-wider text-white">
+                    {t.label}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Case Study Modal */}

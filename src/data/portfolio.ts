@@ -1,5 +1,51 @@
 export type ProjectCategory = 'All' | 'Web' | 'Blockchain' | 'AI' | 'DevOps';
 
+export type ThemeId = 'cobalt' | 'gold' | 'emerald' | 'coral';
+
+export interface ThemeConfig {
+  id: ThemeId;
+  label: string;
+  swatch: string;
+  hillA: string;
+  hillB: string;
+  hillC: string;
+}
+
+export const THEMES: ThemeConfig[] = [
+  {
+    id: 'cobalt',
+    label: 'Cobalt',
+    swatch: '#2B47FF',
+    hillA: '#1E8A4C',
+    hillB: '#166E3B',
+    hillC: '#0F172A',
+  },
+  {
+    id: 'gold',
+    label: 'Gold',
+    swatch: '#FFB000',
+    hillA: '#9C6200',
+    hillB: '#6B4300',
+    hillC: '#2B1B00',
+  },
+  {
+    id: 'emerald',
+    label: 'Emerald',
+    swatch: '#00D07A',
+    hillA: '#0A7A55',
+    hillB: '#06573D',
+    hillC: '#042118',
+  },
+  {
+    id: 'coral',
+    label: 'Coral',
+    swatch: '#FF4D6D',
+    hillA: '#9E1B47',
+    hillB: '#6D1032',
+    hillC: '#210714',
+  },
+];
+
 export interface ProjectItem {
   id: string;
   order: number;
@@ -60,8 +106,8 @@ export const PROFILE = {
   resumeFileName: 'Dineshlingam-Resume.pdf',
   // Optional: set a Formspree endpoint (e.g. 'https://formspree.io/f/xxxxxx') to send contact messages directly.
   contactFormEndpoint: '',
-  // Optional: place your photo or 3D character render at public/avatar.png and set avatarPath: '/avatar.png'
-  avatarPath: '',
+  // Custom 3D character render generated from Dineshlingam's photo
+  avatarPath: '/avatar.jpg',
 };
 
 export const PROJECT_FILTERS: ProjectCategory[] = ['All', 'Web', 'Blockchain', 'AI', 'DevOps'];

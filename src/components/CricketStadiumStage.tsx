@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { ArrowDown, ArrowUp } from 'lucide-react';
+import type { ThemeId } from '../data/portfolio';
 
 interface CricketStadiumStageProps {
-  goldMode: boolean;
+  theme: ThemeId;
   children: ReactNode;
 }
 
@@ -18,7 +19,8 @@ interface CricketStadiumStageProps {
  *   - Crisp white ABOUT jumbotron card reveals cleanly right out of the wicket
  * - Scrolling UP seamlessly rewinds the stumps, bails, and ball back toward SKILLS.
  */
-export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageProps) {
+export function CricketStadiumStage({ theme, children }: CricketStadiumStageProps) {
+  const goldMode = theme === 'gold';
   const trackRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
@@ -163,21 +165,92 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
   const rightBailY = -impactEase * 36;
   const rightBailRot = impactEase * 210;
 
-  // Colors
-  const ballPrimary = goldMode ? '#FFAE00' : '#D91E2A';
-  const ballDark = goldMode ? '#7C4200' : '#5E080E';
-  const ballHighlight = goldMode ? '#FFF3A1' : '#FF7B84';
-  const seamColor = goldMode ? '#1A0E00' : '#FFFFFF';
-  const grassA = goldMode ? '#2B1F00' : '#0F6B36';
-  const grassB = goldMode ? '#3B2B00' : '#15803D';
-  const pitchA = goldMode ? '#523C08' : '#C7A974';
-  const pitchB = goldMode ? '#402E05' : '#B6945D';
-  const lineCol = goldMode ? '#FFC400' : 'rgba(255,255,255,0.88)';
-  const bowlA = goldMode ? '#140E00' : '#07123E';
-  const bowlB = goldMode ? '#241900' : '#0D1E63';
-  const beamCol = goldMode ? 'rgba(255, 196, 0, 0.24)' : 'rgba(130, 195, 255, 0.16)';
-  const bailGlow = isBowled ? (goldMode ? '#FF5500' : '#FF2E63') : (goldMode ? '#FFE066' : '#00E5FF');
-  const stumpFill = goldMode ? '#FFE08A' : '#F3D6A1';
+  // Colors matching all 4 multi-color themes
+  const palette = {
+    cobalt: {
+      bg: 'linear-gradient(180deg, #050D30 0%, #0A1B5C 42%, #040B26 100%)',
+      ballPrimary: '#D91E2A',
+      ballDark: '#5E080E',
+      ballHighlight: '#FF7B84',
+      seamColor: '#FFFFFF',
+      grassA: '#0F6B36',
+      grassB: '#15803D',
+      pitchA: '#C7A974',
+      pitchB: '#B6945D',
+      lineCol: 'rgba(255,255,255,0.88)',
+      bowlA: '#07123E',
+      bowlB: '#0D1E63',
+      beamCol: 'rgba(130, 195, 255, 0.16)',
+      aura: '#2B47FF',
+      bailIdle: '#00E5FF',
+      bailHit: '#FF2E63',
+      stumpFill: '#F3D6A1',
+      cta: '#44F0F6',
+    },
+    gold: {
+      bg: 'linear-gradient(180deg, #0D0900 0%, #1F1600 42%, #0B0800 100%)',
+      ballPrimary: '#FFAE00',
+      ballDark: '#7C4200',
+      ballHighlight: '#FFF3A1',
+      seamColor: '#1A0E00',
+      grassA: '#2B1F00',
+      grassB: '#3B2B00',
+      pitchA: '#523C08',
+      pitchB: '#402E05',
+      lineCol: '#FFC400',
+      bowlA: '#140E00',
+      bowlB: '#241900',
+      beamCol: 'rgba(255, 196, 0, 0.24)',
+      aura: '#FFB000',
+      bailIdle: '#FFE066',
+      bailHit: '#FF5500',
+      stumpFill: '#FFE08A',
+      cta: '#FFC400',
+    },
+    emerald: {
+      bg: 'linear-gradient(180deg, #021811 0%, #063526 42%, #02140E 100%)',
+      ballPrimary: '#00E68A',
+      ballDark: '#004D2E',
+      ballHighlight: '#A7FFDB',
+      seamColor: '#002617',
+      grassA: '#0A4E33',
+      grassB: '#0E6643',
+      pitchA: '#B8A97C',
+      pitchB: '#A39467',
+      lineCol: 'rgba(110, 255, 189, 0.85)',
+      bowlA: '#032018',
+      bowlB: '#073528',
+      beamCol: 'rgba(0, 255, 153, 0.16)',
+      aura: '#00D07A',
+      bailIdle: '#00FF99',
+      bailHit: '#FFEB3B',
+      stumpFill: '#E6F5D0',
+      cta: '#00FF99',
+    },
+    coral: {
+      bg: 'linear-gradient(180deg, #1B0511 0%, #3A0A22 42%, #17040E 100%)',
+      ballPrimary: '#FF4D6D',
+      ballDark: '#690822',
+      ballHighlight: '#FFB3C1',
+      seamColor: '#FFFFFF',
+      grassA: '#361224',
+      grassB: '#4A1831',
+      pitchA: '#8E6B5A',
+      pitchB: '#755647',
+      lineCol: 'rgba(255, 180, 200, 0.85)',
+      bowlA: '#240717',
+      bowlB: '#3B0C25',
+      beamCol: 'rgba(255, 77, 109, 0.2)',
+      aura: '#FF4D6D',
+      bailIdle: '#FFD166',
+      bailHit: '#00F5D4',
+      stumpFill: '#FFE4C4',
+      cta: '#FFD166',
+    },
+  }[theme];
+
+  const { ballPrimary, ballDark, ballHighlight, seamColor, grassA, grassB, pitchA, pitchB, lineCol, bowlA, bowlB, beamCol, stumpFill } = palette;
+  const bailGlow = isBowled ? palette.bailHit : palette.bailIdle;
 
   return (
     <section
@@ -188,9 +261,7 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
       onMouseLeave={resetMove}
       className="relative h-[185vh] scroll-mt-[84px]"
       style={{
-        background: goldMode
-          ? 'linear-gradient(180deg, #0D0900 0%, #1F1600 42%, #0B0800 100%)'
-          : 'linear-gradient(180deg, #050D30 0%, #0A1B5C 42%, #040B26 100%)',
+        background: palette.bg,
       }}
     >
       {/* Sticky Full-Viewport Stadium Stage */}
@@ -223,7 +294,7 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
                 <stop offset="100%" stopColor="transparent" />
               </linearGradient>
               <radialGradient id="st-horizon-glow" cx="50%" cy="38%" r="55%">
-                <stop offset="0%" stopColor={goldMode ? '#FFB000' : '#2B47FF'} stopOpacity="0.45" />
+                <stop offset="0%" stopColor={palette.aura} stopOpacity="0.45" />
                 <stop offset="100%" stopColor="transparent" />
               </radialGradient>
             </defs>
@@ -346,7 +417,7 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
             type="button"
             onClick={() => scrollToStageProgress(isBowled ? 0 : 0.86)}
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-black px-3.5 py-1 font-mono text-[11px] font-bold uppercase text-black shadow-[3px_3px_0_#000] transition hover:-translate-y-0.5"
-            style={{ backgroundColor: isBowled ? '#FFFFFF' : (goldMode ? '#FFC400' : '#44F0F6') }}
+            style={{ backgroundColor: isBowled ? '#FFFFFF' : palette.cta }}
           >
             {isBowled ? (
               <>
