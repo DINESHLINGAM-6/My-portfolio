@@ -521,3 +521,53 @@ html[data-reduced-motion="true"] .gold-beam {
 .live-dot {
   animation: liveBlink 1.3s ease-in-out infinite;
 }
+
+/* Refresh Intro Splash Preloader (~2.6s total) */
+@keyframes introLogoPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes introFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introShutterExit {
+  0% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-102%);
+    opacity: 0.96;
+  }
+}
+
+.intro-logo-pop {
+  animation: introLogoPop 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-fade-up {
+  animation: introFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-curtain-exit {
+  animation: introShutterExit 560ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}

@@ -29,6 +29,7 @@ import { SkillsLanyardRail } from './components/SkillsLanyardRail';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { ContactForm } from './components/ContactForm';
 import { CricketStadiumStage } from './components/CricketStadiumStage';
+import { IntroLoader } from './components/IntroLoader';
 
 export default function App() {
   const [theme, setTheme] = useState<ThemeId>(() => {
@@ -137,6 +138,9 @@ export default function App() {
 
   return (
     <>
+      {/* 2.5s Editorial Intro Splash Preloader on every refresh */}
+      <IntroLoader />
+
       {/* Persistent 10px solid black viewport border frame */}
       <div className="viewport-frame" aria-hidden="true" />
 
