@@ -37,7 +37,7 @@ export default function App() {
   const [theme, setTheme] = useState<ThemeId>(() => {
     try {
       const saved = localStorage.getItem('dinesh_portfolio_theme');
-      if (saved === 'cobalt' || saved === 'gold' || saved === 'emerald' || saved === 'coral') {
+      if (saved === 'cobalt' || saved === 'gold' || saved === 'violet' || saved === 'midnight') {
         return saved;
       }
     } catch {
@@ -45,8 +45,27 @@ export default function App() {
     }
     return 'cobalt';
   });
+  const [themeBurst, setThemeBurst] = useState<{
+    key: number;
+    x: number;
+    y: number;
+    color: string;
+    ring: string;
+  } | null>(null);
   const activeTheme = THEMES.find((t) => t.id === theme) ?? THEMES[0];
   const goldMode = theme === 'gold';
+
+  const handleSelectTheme = (nextTheme: (typeof THEMES)[number], e: React.MouseEvent<HTMLButtonElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = Math.round(rect.left + rect.width / 2);
+    const y = Math.round(rect.top + rect.height / 2);
+    const key = Date.now();
+    setThemeBurst({ key, x, y, color: nextTheme.swatch, ring: nextTheme.ring });
+    setTheme(nextTheme.id);
+    window.setTimeout(() => {
+      setThemeBurst((cur) => (cur?.key === key ? null : cur));
+    }, 700);
+  };
   const [activeSection, setActiveSection] = useState<string>('work');
   const [navOpen, setNavOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>('All');
@@ -921,6 +940,48 @@ export default function App() {
         </footer>
       </div>
 
+      {/* Insane Click-Origin Multi-Color Theme Shockwave Overlay */}
+      {themeBurst && (
+        <div
+          key={themeBurst.key}
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[58] overflow-hidden"
+        >
+          {/* Full-screen radial color ripple wave */}
+          <div
+            className="theme-wave-overlay absolute inset-0"
+            style={{
+              ['--wx' as string]: `${themeBurst.x}px`,
+              ['--wy' as string]: `${themeBurst.y}px`,
+              background: `radial-gradient(circle at ${themeBurst.x}px ${themeBurst.y}px, ${themeBurst.ring} 0%, ${themeBurst.color} 45%, transparent 72%)`,
+            }}
+          />
+          {/* Expanding electric shockwave ring */}
+          <div
+            className="theme-ring-pulse fixed h-20 w-20 rounded-full border-4"
+            style={{
+              left: `${themeBurst.x}px`,
+              top: `${themeBurst.y}px`,
+              borderColor: themeBurst.ring,
+              boxShadow: `0 0 28px ${themeBurst.color}`,
+            }}
+          />
+          {/* Multi-color spark burst radiating from clicked swatch */}
+          {Array.from({ length: 12 }).map((_, i) => (
+            <span
+              key={i}
+              className="theme-spark fixed h-3 w-3 rounded-full border border-black"
+              style={{
+                left: `${themeBurst.x}px`,
+                top: `${themeBurst.y}px`,
+                ['--sa' as string]: `${i * 30}deg`,
+                backgroundColor: i % 2 === 0 ? themeBurst.ring : themeBurst.color,
+              }}
+            />
+          ))}
+        </div>
+      )}
+
       {/* Fixed Bottom Notch 4-Theme Multi-Color Selector Pill */}
       <div className="fixed bottom-[10px] left-1/2 z-60 -translate-x-1/2">
         <div
@@ -937,7 +998,7 @@ export default function App() {
               <button
                 key={t.id}
                 type="button"
-                onClick={() => setTheme(t.id)}
+                onClick={(e) => handleSelectTheme(t, e)}
                 aria-pressed={active}
                 aria-label={`Switch to ${t.label} theme`}
                 title={`${t.label} Theme`}

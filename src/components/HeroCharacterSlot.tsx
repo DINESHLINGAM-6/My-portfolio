@@ -80,8 +80,8 @@ export function HeroCharacterSlot({ theme }: HeroCharacterSlotProps) {
   const badgeColors: Record<ThemeId, { a: string; b: string }> = {
     cobalt: { a: '#44F0F6', b: '#FFFFFF' },
     gold: { a: '#FFE066', b: '#FFFDF5' },
-    emerald: { a: '#00FF99', b: '#FFFFFF' },
-    coral: { a: '#FFD166', b: '#FFFFFF' },
+    violet: { a: '#F0ABFC', b: '#FFFFFF' },
+    midnight: { a: '#A855F7', b: '#FFFFFF' },
   };
   const colors = badgeColors[theme];
 

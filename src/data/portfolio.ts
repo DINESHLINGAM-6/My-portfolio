@@ -1,11 +1,12 @@
 export type ProjectCategory = 'All' | 'Web' | 'Blockchain' | 'AI' | 'DevOps';
 
-export type ThemeId = 'cobalt' | 'gold' | 'emerald' | 'coral';
+export type ThemeId = 'cobalt' | 'gold' | 'violet' | 'midnight';
 
 export interface ThemeConfig {
   id: ThemeId;
   label: string;
   swatch: string;
+  ring: string;
   hillA: string;
   hillB: string;
   hillC: string;
@@ -14,8 +15,9 @@ export interface ThemeConfig {
 export const THEMES: ThemeConfig[] = [
   {
     id: 'cobalt',
-    label: 'Cobalt',
+    label: 'Blue',
     swatch: '#2B47FF',
+    ring: '#00E5FF',
     hillA: '#1E8A4C',
     hillB: '#166E3B',
     hillC: '#0F172A',
@@ -24,25 +26,28 @@ export const THEMES: ThemeConfig[] = [
     id: 'gold',
     label: 'Gold',
     swatch: '#FFB000',
+    ring: '#FFE066',
     hillA: '#9C6200',
     hillB: '#6B4300',
     hillC: '#2B1B00',
   },
   {
-    id: 'emerald',
-    label: 'Emerald',
-    swatch: '#00D07A',
-    hillA: '#0A7A55',
-    hillB: '#06573D',
-    hillC: '#042118',
+    id: 'violet',
+    label: 'Violet',
+    swatch: '#7C3AED',
+    ring: '#F0ABFC',
+    hillA: '#4C1D95',
+    hillB: '#2E1065',
+    hillC: '#0F0724',
   },
   {
-    id: 'coral',
-    label: 'Coral',
-    swatch: '#FF4D6D',
-    hillA: '#9E1B47',
-    hillB: '#6D1032',
-    hillC: '#210714',
+    id: 'midnight',
+    label: 'Cyber',
+    swatch: '#00E5FF',
+    ring: '#A855F7',
+    hillA: '#0E7490',
+    hillB: '#164E63',
+    hillC: '#050A18',
   },
 ];
 
@@ -91,14 +96,14 @@ export const PROFILE = {
   shortName: 'Dinesh',
   title: 'Software & Blockchain Developer',
   pitch:
-    'Final-year B.Tech CSE (Blockchain Technology) student at SRM Institute of Science and Technology, Chennai. I build full-stack web apps, smart contract prototypes, AI dashboards, and automated container workflows.',
+    "Final-year B.Tech CSE (Blockchain Technology) student at SRM Institute of Science and Technology, Chennai. I build full-stack web apps, smart contract prototypes, AI dashboards, and container workflows—and off the screen, I love playing chess and cricket.",
   degree: 'B.Tech CSE (Blockchain Technology)',
   university: 'SRM Institute of Science and Technology, Chennai',
   graduationYear: '2027',
   targetRoles: ['SWE', 'SDE', 'AI Developer', 'Blockchain Developer'],
   availability: 'OPEN TO INTERNSHIPS → FULL-TIME',
   aboutBio:
-    'Final-year Computer Science student specializing in Blockchain Technology at SRM Institute of Science and Technology, Chennai. I ship end-to-end systems across React, Next.js, FastAPI, Flask, Podman, Solidity, and Clarity.',
+    "Final-year Computer Science student specializing in Blockchain Technology at SRM Institute of Science and Technology, Chennai. I ship end-to-end systems across React, Vite, FastAPI, Flask, Docker, Podman, Solidity, and Clarity. When I'm not coding, I love chasing sharp moves on the chessboard and big wickets on the cricket pitch.",
   githubUrl: 'https://github.com/DINESHLINGAM-6',
   linkedinUrl: 'https://www.linkedin.com/in/dineshlingam-m-u-500849295/',
   email: 'lingamdinesh6@gmail.com',
@@ -246,10 +251,10 @@ export const SKILL_LANYARDS: SkillLanyard[] = [
   {
     id: 'languages',
     code: 'LNG',
-    stamp: '01-03',
+    stamp: '01-04',
     title: 'Languages',
-    items: ['TypeScript', 'JavaScript', 'Python'],
-    shortCodes: ['TS', 'PY'],
+    items: ['TypeScript', 'JavaScript', 'Python', 'C'],
+    shortCodes: ['TS', 'C/PY'],
     accentSolid: 'rgba(246, 68, 68, 1)',
     accentSoft: 'rgba(246, 68, 68, 0.56)',
     initialAngle: -2.2,
@@ -257,9 +262,9 @@ export const SKILL_LANYARDS: SkillLanyard[] = [
   {
     id: 'frontend',
     code: 'FRN',
-    stamp: '02-04',
+    stamp: '02-06',
     title: 'Frontend',
-    items: ['React', 'Next.js', 'Three.js', 'Tailwind CSS'],
+    items: ['React', 'Next.js', 'Vite', 'Three.js', 'Tailwind CSS', 'shadcn/ui'],
     shortCodes: ['UI', '3D'],
     accentSolid: 'rgba(246, 219, 68, 1)',
     accentSoft: 'rgba(246, 219, 68, 0.62)',
@@ -268,9 +273,9 @@ export const SKILL_LANYARDS: SkillLanyard[] = [
   {
     id: 'backend',
     code: 'BCK',
-    stamp: '03-07',
+    stamp: '03-08',
     title: 'Backend & Data',
-    items: ['Node.js', 'Express', 'FastAPI', 'Flask', 'PostgreSQL (Supabase)', 'MongoDB', 'SQLite'],
+    items: ['Node.js', 'Express', 'FastAPI', 'Flask', 'PostgreSQL (Supabase)', 'MongoDB', 'SQLite', 'Redis'],
     shortCodes: ['API', 'DB'],
     accentSolid: 'rgba(68, 246, 118, 1)',
     accentSoft: 'rgba(68, 246, 118, 0.56)',
@@ -279,9 +284,9 @@ export const SKILL_LANYARDS: SkillLanyard[] = [
   {
     id: 'blockchain',
     code: 'BLK',
-    stamp: '04-03',
+    stamp: '04-05',
     title: 'Blockchain',
-    items: ['Solidity', 'Clarity', 'Ethers.js'],
+    items: ['Solidity', 'Clarity', 'Ethers.js', 'Stacks', 'Hardhat'],
     shortCodes: ['EVM', 'STX'],
     accentSolid: 'rgba(68, 240, 246, 1)',
     accentSoft: 'rgba(68, 240, 246, 0.56)',
@@ -290,9 +295,9 @@ export const SKILL_LANYARDS: SkillLanyard[] = [
   {
     id: 'tools',
     code: 'DEV',
-    stamp: '05-02',
-    title: 'Tools',
-    items: ['Podman', 'GitHub Webhooks'],
+    stamp: '05-04',
+    title: 'Tools & DevOps',
+    items: ['Docker', 'Podman', 'GitHub Webhooks', 'Git'],
     shortCodes: ['OPS', 'CI'],
     accentSolid: 'rgba(127, 68, 246, 1)',
     accentSoft: 'rgba(127, 68, 246, 0.54)',
