@@ -49,14 +49,13 @@ export const PROFILE = {
   degree: 'B.Tech CSE (Blockchain Technology)',
   university: 'SRM Institute of Science and Technology, Chennai',
   graduationYear: '[YEAR]',
-  cgpa: '[CGPA]',
   targetRoles: ['SWE', 'SDE', 'AI Developer', 'Blockchain Developer'],
   availability: 'OPEN TO INTERNSHIPS → FULL-TIME',
   aboutBio:
     'Final-year Computer Science student specializing in Blockchain Technology at SRM Institute of Science and Technology, Chennai. I ship end-to-end systems across React, Next.js, FastAPI, Flask, Podman, Solidity, and Clarity.',
   githubUrl: 'https://github.com/DINESHLINGAM-6',
-  linkedinUrl: '[LINKEDIN URL]',
-  email: '[EMAIL]',
+  linkedinUrl: 'https://www.linkedin.com/in/dineshlingam-m-u-500849295/',
+  email: 'lingamdinesh6@gmail.com',
   resumePath: '/Dineshlingam-Resume.pdf',
   resumeFileName: 'Dineshlingam-Resume.pdf',
   // Optional: set a Formspree endpoint (e.g. 'https://formspree.io/f/xxxxxx') to send contact messages directly.

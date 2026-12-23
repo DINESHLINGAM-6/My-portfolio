@@ -695,17 +695,11 @@ export default function App() {
                       </p>
                       <p className="text-sm font-semibold text-black">{PROFILE.university}</p>
                     </div>
-                    <div>
+                    <div className="sm:col-span-2">
                       <p className="font-condensed text-xs font-bold uppercase tracking-[0.16em] text-black/60">
                         Graduation Year
                       </p>
                       <span className="placeholder-pill mt-1 inline-block">{PROFILE.graduationYear}</span>
-                    </div>
-                    <div>
-                      <p className="font-condensed text-xs font-bold uppercase tracking-[0.16em] text-black/60">
-                        CGPA
-                      </p>
-                      <span className="placeholder-pill mt-1 inline-block">{PROFILE.cgpa}</span>
                     </div>
                   </div>
                 </div>
