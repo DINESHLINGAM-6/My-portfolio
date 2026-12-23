@@ -155,13 +155,13 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
   const rightStumpY = -impactEase * 14;
   const rightStumpRot = impactEase * 52;
 
-  const leftBailX = -impactEase * 76;
-  const leftBailY = -impactEase * 82;
-  const leftBailRot = -impactEase * 210;
+  const leftBailX = -impactEase * 72;
+  const leftBailY = -impactEase * 40;
+  const leftBailRot = -impactEase * 195;
 
-  const rightBailX = impactEase * 82;
-  const rightBailY = -impactEase * 76;
-  const rightBailRot = impactEase * 230;
+  const rightBailX = impactEase * 78;
+  const rightBailY = -impactEase * 36;
+  const rightBailRot = impactEase * 210;
 
   // Colors
   const ballPrimary = goldMode ? '#FFAE00' : '#D91E2A';
@@ -195,7 +195,7 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
     >
       {/* Sticky Full-Viewport Stadium Stage */}
       <div
-        className={`sticky top-[84px] flex h-[calc(100vh-94px)] min-h-[600px] w-full flex-col justify-between overflow-hidden px-4 pt-4 pb-10 sm:px-8 sm:pt-5 sm:pb-12 ${
+        className={`sticky top-[84px] flex h-[calc(100vh-94px)] min-h-[580px] w-full flex-col justify-between overflow-hidden px-4 pt-3 pb-12 sm:px-8 sm:pt-4 sm:pb-12 ${
           justBowled ? 'wicket-shake' : ''
         }`}
       >
@@ -344,7 +344,7 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
 
           <button
             type="button"
-            onClick={() => scrollToStageProgress(isBowled ? 0 : 1)}
+            onClick={() => scrollToStageProgress(isBowled ? 0 : 0.86)}
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-black px-3.5 py-1 font-mono text-[11px] font-bold uppercase text-black shadow-[3px_3px_0_#000] transition hover:-translate-y-0.5"
             style={{ backgroundColor: isBowled ? '#FFFFFF' : (goldMode ? '#FFC400' : '#44F0F6') }}
           >
@@ -363,18 +363,18 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
         </div>
 
         {/* Center Interactive Bowling & Shattering Wicket Zone */}
-        <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-3">
+        <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-2 pt-4">
           {/* Wicket Target Arena (Ball physically collides with the 3 LED stumps!) */}
-          <div className="relative flex h-[178px] w-[300px] items-center justify-center sm:h-[192px] sm:w-[340px]">
-            {/* BOWLED! Impact Flash Badge */}
+          <div className="relative flex h-[132px] w-[280px] items-center justify-center sm:h-[146px] sm:w-[320px]">
+            {/* BOWLED! Impact Flash Badge — sits cleanly to the right of the ball so it never hits the top HUD */}
             <div
               aria-live="polite"
-              className="pointer-events-none absolute -top-2 left-1/2 z-40 -translate-x-1/2 rounded-md border-2 border-black px-3 py-0.5 font-heavy text-sm tracking-wider uppercase shadow-[4px_4px_0_#000] transition-all duration-200"
+              className="pointer-events-none absolute top-1 -right-2 z-40 rounded-md border-2 border-black px-3 py-0.5 font-heavy text-sm tracking-wider uppercase shadow-[4px_4px_0_#000] transition-all duration-200 sm:-right-10"
               style={{
                 backgroundColor: goldMode ? '#FFC400' : '#FF2E63',
                 color: goldMode ? '#000000' : '#FFFFFF',
                 opacity: impactT > 0.12 ? 1 : 0,
-                transform: `translate(-50%, ${((1 - impactEase) * 14).toFixed(1)}px) rotate(-4deg) scale(${(0.75 + impactEase * 0.3).toFixed(2)})`,
+                transform: `translateY(${((1 - impactEase) * 12).toFixed(1)}px) rotate(6deg) scale(${(0.75 + impactEase * 0.28).toFixed(2)})`,
               }}
             >
               {isBowled ? 'BOWLED!' : ''}
@@ -491,17 +491,6 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
                   points="130,14 120,34 140,34"
                   fill={goldMode ? '#FFC400' : '#00E5FF'}
                 />
-                <text
-                  x="130"
-                  y="354"
-                  textAnchor="middle"
-                  fill={goldMode ? '#FFE066' : '#BAE6FD'}
-                  fontSize="11"
-                  fontWeight="700"
-                  fontFamily="JetBrains Mono, monospace"
-                >
-                  BOWLER&apos;S END // SCROLL DOWN
-                </text>
               </svg>
             )}
 
@@ -595,6 +584,19 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
                 <ellipse cx="68" cy="60" rx="22" ry="12" transform="rotate(-32 68 60)" fill="#FFFFFF" fillOpacity="0.34" />
               </svg>
             </div>
+            {/* Clean non-overlapping bowler's end badge when ready to bowl */}
+            {guideOpacity > 0.15 && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-[265px] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-black bg-black/80 px-3 py-0.5 font-mono text-[10px] font-bold tracking-wider uppercase"
+                style={{
+                  color: goldMode ? '#FFE066' : '#BAE6FD',
+                  opacity: guideOpacity,
+                }}
+              >
+                Bowler&apos;s End // Scroll Down
+              </span>
+            )}
           </div>
 
           {/* Crisp ABOUT Jumbotron Card — cleanly revealed right out of the wicket impact */}

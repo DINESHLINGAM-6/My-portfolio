@@ -630,8 +630,8 @@ export default function App() {
 
           {/* E. ABOUT SECTION — Floodlit Night-Match Cricket Stadium + crisp white Jumbotron card */}
           <CricketStadiumStage goldMode={goldMode}>
-            <div className="mx-auto max-w-4xl overflow-hidden rounded-[22px] border-2 border-black bg-[var(--brand-paper)] shadow-[12px_12px_0_#000]">
-              <div className="grid gap-8 p-7 sm:p-10 md:grid-cols-[0.75fr_1.25fr] md:items-center">
+            <div className="mx-auto max-w-4xl overflow-hidden rounded-[22px] border-2 border-black bg-[var(--brand-paper)] shadow-[10px_10px_0_#000]">
+              <div className="grid gap-5 p-5 sm:p-7 md:grid-cols-[0.68fr_1.32fr] md:items-center">
                 <div>
                   <h2
                     id="about-heading"
@@ -740,7 +740,7 @@ export default function App() {
             className="relative bg-[var(--brand-bg)] pb-24"
           >
             {/* Sweeping curved wave with bold black stroke + curved SVG lettering */}
-            <div className="relative -mt-20 w-full overflow-hidden">
+            <div className="relative -mt-4 w-full overflow-hidden">
               <svg viewBox="0 0 1440 240" className="block h-auto w-full" aria-hidden="true">
                 <defs>
                   <path
