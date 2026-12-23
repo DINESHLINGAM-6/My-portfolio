@@ -406,44 +406,44 @@ export default function App() {
           {/* E. ABOUT SECTION — Floodlit Night-Match Cricket Stadium + crisp white Jumbotron card */}
           <CricketStadiumStage theme={theme}>
             <div className="mx-auto max-w-4xl overflow-hidden rounded-[22px] border-2 border-black bg-[var(--brand-paper)] shadow-[10px_10px_0_#000]">
-              <div className="grid gap-5 p-5 sm:p-7 md:grid-cols-[0.68fr_1.32fr] md:items-center">
+              <div className="grid gap-4 p-4 sm:p-6 md:grid-cols-[0.62fr_1.38fr] md:items-center">
                 <div>
                   <h2
                     id="about-heading"
-                    className="font-condensed text-[clamp(4.4rem,8vw,6.8rem)] leading-[0.86] font-extrabold uppercase tracking-tight text-black"
+                    className="font-condensed text-[clamp(3.6rem,6.5vw,5.6rem)] leading-[0.86] font-extrabold uppercase tracking-tight text-black"
                   >
                     ABOUT
                   </h2>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-3">
                   <div>
                     <p className="font-condensed text-xs font-bold uppercase tracking-[0.18em] text-black/60">
                       Bio
                     </p>
-                    <p className="mt-1 text-sm leading-relaxed font-medium text-black sm:text-base">
+                    <p className="mt-0.5 text-[13px] leading-snug font-medium text-black sm:text-sm sm:leading-relaxed">
                       {PROFILE.aboutBio}
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-3 border-t border-black pt-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2.5 border-t border-black pt-3 sm:grid-cols-3">
                     <div>
-                      <p className="font-condensed text-xs font-bold uppercase tracking-[0.16em] text-black/60">
+                      <p className="font-condensed text-[11px] font-bold uppercase tracking-[0.14em] text-black/60">
                         Degree
                       </p>
-                      <p className="text-sm font-semibold text-black">{PROFILE.degree}</p>
+                      <p className="text-xs font-bold text-black sm:text-sm">{PROFILE.degree}</p>
                     </div>
                     <div>
-                      <p className="font-condensed text-xs font-bold uppercase tracking-[0.16em] text-black/60">
+                      <p className="font-condensed text-[11px] font-bold uppercase tracking-[0.14em] text-black/60">
                         University
                       </p>
-                      <p className="text-sm font-semibold text-black">{PROFILE.university}</p>
+                      <p className="text-xs font-bold text-black sm:text-sm">{PROFILE.university}</p>
                     </div>
-                    <div className="sm:col-span-2">
-                      <p className="font-condensed text-xs font-bold uppercase tracking-[0.16em] text-black/60">
+                    <div>
+                      <p className="font-condensed text-[11px] font-bold uppercase tracking-[0.14em] text-black/60">
                         Graduation Year
                       </p>
-                      <p className="mt-0.5 text-sm font-bold text-black">{PROFILE.graduationYear}</p>
+                      <p className="text-xs font-extrabold text-black sm:text-sm">{PROFILE.graduationYear}</p>
                     </div>
                   </div>
                 </div>
@@ -451,7 +451,7 @@ export default function App() {
 
               {/* Bottom Scoreboard + Scrolling Marquee Strip */}
               <div className="flex flex-col border-t-2 border-black sm:flex-row sm:items-stretch">
-                <div className="flex shrink-0 items-center justify-center gap-2 border-b-2 border-black bg-black px-5 py-3 text-white sm:border-r-2 sm:border-b-0">
+                <div className="flex shrink-0 items-center justify-center gap-2 border-b-2 border-black bg-black px-4 py-2 text-white sm:border-r-2 sm:border-b-0">
                   <span className="font-mono text-[10px] text-white/70">ROLES</span>
                   <span className="rounded bg-[var(--brand-bg)] px-2 py-0.5 font-heavy text-sm text-black">
                     4
@@ -463,8 +463,8 @@ export default function App() {
                   </span>
                 </div>
 
-                <div className="flex-1 overflow-hidden bg-neutral-100 py-3">
-                  <div className="marquee-track items-center gap-6 px-4 font-condensed text-lg font-extrabold uppercase tracking-wider text-black">
+                <div className="flex-1 overflow-hidden bg-neutral-100 py-2">
+                  <div className="marquee-track items-center gap-6 px-4 font-condensed text-base font-extrabold uppercase tracking-wider text-black sm:text-lg">
                     {[...ABOUT_MARQUEE_ITEMS, ...ABOUT_MARQUEE_ITEMS].map((item, i) => (
                       <span key={i} className="inline-flex items-center gap-6 whitespace-nowrap">
                         <span>{item}</span>
@@ -512,10 +512,10 @@ export default function App() {
           <section
             id="contact"
             aria-labelledby="contact-heading"
-            className="relative bg-[var(--brand-bg)] pb-24"
+            className="relative z-30 bg-[var(--brand-bg)] pt-0 pb-24"
           >
             {/* Sweeping curved wave with bold black stroke + curved SVG lettering */}
-            <div className="relative -mt-4 w-full overflow-hidden">
+            <div className="relative w-full overflow-hidden">
               <svg viewBox="0 0 1440 240" className="block h-auto w-full" aria-hidden="true">
                 <defs>
                   <path

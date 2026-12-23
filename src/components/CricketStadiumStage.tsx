@@ -259,14 +259,14 @@ export function CricketStadiumStage({ theme, children }: CricketStadiumStageProp
       aria-labelledby="about-heading"
       onMouseMove={handleMove}
       onMouseLeave={resetMove}
-      className="relative h-[185vh] scroll-mt-[84px]"
+      className="relative min-h-[168vh] scroll-mt-[84px]"
       style={{
         background: palette.bg,
       }}
     >
       {/* Sticky Full-Viewport Stadium Stage */}
       <div
-        className={`sticky top-[84px] flex h-[calc(100vh-94px)] min-h-[580px] w-full flex-col justify-between overflow-hidden px-4 pt-3 pb-12 sm:px-8 sm:pt-4 sm:pb-12 ${
+        className={`sticky top-[84px] flex h-[calc(100vh-94px)] min-h-[580px] w-full flex-col justify-between overflow-hidden px-4 pt-3 pb-16 sm:px-8 sm:pt-4 sm:pb-16 ${
           justBowled ? 'wicket-shake' : ''
         }`}
       >
@@ -434,9 +434,9 @@ export function CricketStadiumStage({ theme, children }: CricketStadiumStageProp
         </div>
 
         {/* Center Interactive Bowling & Shattering Wicket Zone */}
-        <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-2 pt-4">
+        <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-1 pt-2">
           {/* Wicket Target Arena (Ball physically collides with the 3 LED stumps!) */}
-          <div className="relative flex h-[132px] w-[280px] items-center justify-center sm:h-[146px] sm:w-[320px]">
+          <div className="relative flex h-[116px] w-[260px] shrink-0 items-center justify-center sm:h-[132px] sm:w-[300px]">
             {/* BOWLED! Impact Flash Badge — sits cleanly to the right of the ball so it never hits the top HUD */}
             <div
               aria-live="polite"
