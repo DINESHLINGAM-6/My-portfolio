@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Copy,
   Check,
   Download,
@@ -800,45 +801,70 @@ export default function App() {
                     </p>
                   </div>
 
-                  {/* Direct contact links */}
+                  {/* Direct contact links — clean uniform icon + label + short handle cards */}
                   <div className="space-y-3 text-black">
-                    <div className="flex items-center justify-between gap-3 rounded-xl border-2 border-black bg-white px-4 py-3">
-                      <span className="font-condensed text-lg font-bold uppercase">Email</span>
-                      {emailIsPlaceholder ? (
-                        <span className="placeholder-pill">{PROFILE.email}</span>
-                      ) : (
-                        <a href={`mailto:${PROFILE.email}`} className="font-mono text-sm font-semibold underline">
-                          {PROFILE.email}
-                        </a>
-                      )}
-                    </div>
+                    <a
+                      href={emailIsPlaceholder ? '#contact' : `mailto:${PROFILE.email}`}
+                      className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-black bg-white p-3.5 shadow-[4px_4px_0_#000] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#000]"
+                    >
+                      <div className="flex min-w-0 items-center gap-3.5">
+                        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-black bg-[var(--brand-bg)] text-black">
+                          <Mail className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-condensed text-xs font-bold uppercase tracking-[0.16em] text-black/60">
+                            Email
+                          </p>
+                          <p className="truncate font-mono text-sm font-semibold text-black">
+                            {PROFILE.email}
+                          </p>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="h-5 w-5 shrink-0 text-black transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                    </a>
 
-                    <div className="flex items-center justify-between gap-3 rounded-xl border-2 border-black bg-white px-4 py-3">
-                      <span className="font-condensed text-lg font-bold uppercase">LinkedIn</span>
-                      {linkedinIsPlaceholder ? (
-                        <span className="placeholder-pill">{PROFILE.linkedinUrl}</span>
-                      ) : (
-                        <a
-                          href={PROFILE.linkedinUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="truncate font-mono text-sm font-semibold underline"
-                        >
-                          {PROFILE.linkedinUrl}
-                        </a>
-                      )}
-                    </div>
+                    <a
+                      href={linkedinIsPlaceholder ? '#contact' : PROFILE.linkedinUrl}
+                      target={linkedinIsPlaceholder ? undefined : '_blank'}
+                      rel={linkedinIsPlaceholder ? undefined : 'noopener noreferrer'}
+                      className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-black bg-white p-3.5 shadow-[4px_4px_0_#000] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#000]"
+                    >
+                      <div className="flex min-w-0 items-center gap-3.5">
+                        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-black bg-black text-white">
+                          <Linkedin className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-condensed text-xs font-bold uppercase tracking-[0.16em] text-black/60">
+                            LinkedIn
+                          </p>
+                          <p className="truncate font-mono text-sm font-semibold text-black">
+                            {linkedinIsPlaceholder ? PROFILE.linkedinUrl : 'in/dineshlingam-m-u'}
+                          </p>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="h-5 w-5 shrink-0 text-black transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                    </a>
 
                     <a
                       href={PROFILE.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between gap-3 rounded-xl border-2 border-black bg-white px-4 py-3 transition hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#000]"
+                      className="group flex items-center justify-between gap-4 rounded-2xl border-2 border-black bg-white p-3.5 shadow-[4px_4px_0_#000] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#000]"
                     >
-                      <span className="font-condensed text-lg font-bold uppercase">GitHub</span>
-                      <span className="font-mono text-xs font-semibold underline sm:text-sm">
-                        github.com/DINESHLINGAM-6
-                      </span>
+                      <div className="flex min-w-0 items-center gap-3.5">
+                        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-black bg-neutral-100 text-black">
+                          <Github className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-condensed text-xs font-bold uppercase tracking-[0.16em] text-black/60">
+                            GitHub
+                          </p>
+                          <p className="truncate font-mono text-sm font-semibold text-black">
+                            github.com/DINESHLINGAM-6
+                          </p>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="h-5 w-5 shrink-0 text-black transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                     </a>
                   </div>
 

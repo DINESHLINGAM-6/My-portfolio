@@ -7,18 +7,23 @@ interface CricketStadiumStageProps {
 }
 
 /**
- * Scroll-driven Night-Match Cricket Stadium stage.
- * - Outer section provides a smooth scroll runway (~175vh).
- * - Inner viewport stage stays sticky right beneath the header.
- * - Scrolling DOWN bowls & spins the 3D stitched leather cricket ball down the
- *   22-yard pitch, zooms the floodlit stadium subtly forward, and reveals the
- *   white ABOUT jumbotron card.
- * - Scrolling UP rewinds the ball back up the pitch into the SKILLS section.
+ * Scroll-driven Night-Match Cricket Stadium stage with a live "BOWLED!" impact!
+ * - Scrolling DOWN bowls & spins the stitched leather cricket ball straight down
+ *   the 22-yard pitch into the center LED stump.
+ * - On IMPACT (progress >= 0.52):
+ *   - All 3 stumps explode apart & cartwheel
+ *   - Both glowing LED bails launch spinning into the air
+ *   - Radial shockwave ring + spark burst fire outward
+ *   - Subtle stadium shake triggers once + "BOWLED!" stamp pops in
+ *   - Crisp white ABOUT jumbotron card reveals cleanly right out of the wicket
+ * - Scrolling UP seamlessly rewinds the stumps, bails, and ball back toward SKILLS.
  */
 export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageProps) {
   const trackRef = useRef<HTMLElement>(null);
-  const [progress, setProgress] = useState(0); // 0 = top (Skills side), 1 = fully bowled (About revealed)
+  const [progress, setProgress] = useState(0);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const [justBowled, setJustBowled] = useState(false);
+  const wasBowledRef = useRef(false);
   const [isDraggingBall, setIsDraggingBall] = useState(false);
   const dragStartRef = useRef<{ y: number; startScroll: number }>({ y: 0, startScroll: 0 });
 
@@ -41,6 +46,13 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
       const raw = (stickyOffset - rect.top) / scrollable;
       const clamped = Math.min(Math.max(raw, 0), 1);
       setProgress(clamped);
+
+      const bowledNow = clamped >= 0.52;
+      if (bowledNow && !wasBowledRef.current) {
+        setJustBowled(true);
+        window.setTimeout(() => setJustBowled(false), 520);
+      }
+      wasBowledRef.current = bowledNow;
     };
 
     const onScroll = () => {
@@ -62,7 +74,7 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setParallax({ x: px * 16, y: py * 8 });
+    setParallax({ x: px * 14, y: py * 7 });
   };
 
   const resetMove = () => setParallax({ x: 0, y: 0 });
@@ -98,23 +110,48 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
     }
   };
 
-  // Smooth easing helper
   const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
-  const ballPhase = easeOutCubic(Math.min(progress / 0.72, 1));
-  const cardPhase = easeOutCubic(Math.min(Math.max((progress - 0.16) / 0.58, 0), 1));
 
-  // Ball physical transform: bowls downward/forward from horizon into center frame
-  const ballScale = 0.62 + ballPhase * 0.42; // 0.62 -> 1.04
-  const ballTranslateY = (1 - ballPhase) * 90;
-  const ballRotate = progress * 540; // spins smoothly forward on scroll down, rewinds on scroll up
-  const stadiumZoom = 1 + progress * 0.08;
+  // Delivery phase (0 -> 0.52): ball races down the pitch straight into the stumps
+  const deliveryT = Math.min(progress / 0.52, 1);
+  // Impact / shatter phase (0.52 -> 1.0): stumps fly apart, bails launch, shockwave bursts, About rises!
+  const impactT = Math.min(Math.max((progress - 0.52) / 0.34, 0), 1);
+  const impactEase = easeOutCubic(impactT);
+  const isBowled = progress >= 0.52;
 
-  // Card reveal: slides up & settles crisply into full focus as the ball bowls down
-  const cardTranslateY = (1 - cardPhase) * 145;
-  const cardOpacity = 0.08 + cardPhase * 0.92;
-  const cardScale = 0.92 + cardPhase * 0.08;
+  // Ball motion
+  const ballScale = 0.58 + easeOutCubic(deliveryT) * 0.48 - impactEase * 0.08;
+  const ballY = (1 - easeOutCubic(deliveryT)) * -44 + impactEase * -12;
+  const ballRotate = progress * 720;
+  const stadiumZoom = 1 + progress * 0.07;
 
-  // Colors matching Cobalt & Gold Mode
+  // About card reveals crisply RIGHT AFTER impact (never ghostly behind the pitch!)
+  const cardT = easeOutCubic(Math.min(Math.max((progress - 0.48) / 0.38, 0), 1));
+  const cardTranslateY = (1 - cardT) * 120;
+  const cardScale = 0.94 + cardT * 0.06;
+
+  // Stump shatter physics (driven continuously by scroll progress so scrolling UP rewinds perfectly!)
+  const leftStumpX = -impactEase * 54;
+  const leftStumpY = -impactEase * 18;
+  const leftStumpRot = -impactEase * 46;
+
+  const midStumpX = impactEase * 12;
+  const midStumpY = -impactEase * 46;
+  const midStumpRot = -impactEase * 24;
+
+  const rightStumpX = impactEase * 58;
+  const rightStumpY = -impactEase * 14;
+  const rightStumpRot = impactEase * 52;
+
+  const leftBailX = -impactEase * 76;
+  const leftBailY = -impactEase * 82;
+  const leftBailRot = -impactEase * 210;
+
+  const rightBailX = impactEase * 82;
+  const rightBailY = -impactEase * 76;
+  const rightBailRot = impactEase * 230;
+
+  // Colors
   const ballPrimary = goldMode ? '#FFAE00' : '#D91E2A';
   const ballDark = goldMode ? '#7C4200' : '#5E080E';
   const ballHighlight = goldMode ? '#FFF3A1' : '#FF7B84';
@@ -127,7 +164,8 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
   const bowlA = goldMode ? '#140E00' : '#07123E';
   const bowlB = goldMode ? '#241900' : '#0D1E63';
   const beamCol = goldMode ? 'rgba(255, 196, 0, 0.24)' : 'rgba(130, 195, 255, 0.16)';
-  const bailGlow = goldMode ? '#FFE066' : '#00E5FF';
+  const bailGlow = isBowled ? (goldMode ? '#FF5500' : '#FF2E63') : (goldMode ? '#FFE066' : '#00E5FF');
+  const stumpFill = goldMode ? '#FFE08A' : '#F3D6A1';
 
   return (
     <section
@@ -136,7 +174,7 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
       aria-labelledby="about-heading"
       onMouseMove={handleMove}
       onMouseLeave={resetMove}
-      className="relative h-[175vh] scroll-mt-[84px]"
+      className="relative h-[185vh] scroll-mt-[84px]"
       style={{
         background: goldMode
           ? 'linear-gradient(180deg, #0D0900 0%, #1F1600 42%, #0B0800 100%)'
@@ -144,8 +182,12 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
       }}
     >
       {/* Sticky Full-Viewport Stadium Stage */}
-      <div className="sticky top-[84px] flex h-[calc(100vh-94px)] min-h-[600px] w-full flex-col justify-between overflow-hidden px-4 py-4 sm:px-8 sm:py-6">
-        {/* Background Stadium SVG Layer with subtle scroll zoom + mouse parallax */}
+      <div
+        className={`sticky top-[84px] flex h-[calc(100vh-94px)] min-h-[600px] w-full flex-col justify-between overflow-hidden px-4 pt-4 pb-10 sm:px-8 sm:pt-5 sm:pb-12 ${
+          justBowled ? 'wicket-shake' : ''
+        }`}
+      >
+        {/* Background Stadium SVG Layer */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -169,14 +211,13 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
                 <stop offset="100%" stopColor="transparent" />
               </linearGradient>
               <radialGradient id="st-horizon-glow" cx="50%" cy="38%" r="55%">
-                <stop offset="0%" stopColor={goldMode ? '#FFB000' : '#2B47FF'} stopOpacity="0.42" />
+                <stop offset="0%" stopColor={goldMode ? '#FFB000' : '#2B47FF'} stopOpacity="0.45" />
                 <stop offset="100%" stopColor="transparent" />
               </radialGradient>
             </defs>
 
             <rect width="1440" height="960" fill="url(#st-horizon-glow)" />
 
-            {/* Sweeping Tiered Stadium Bowl Ribs */}
             {[0, 1, 2, 3, 4].map((tier) => {
               const y = 300 - tier * 36;
               return (
@@ -190,7 +231,6 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
               );
             })}
 
-            {/* Crowd dot lights */}
             {Array.from({ length: 58 }).map((_, i) => {
               const cx = 40 + ((i * 139) % 1360);
               const curveY = 230 + Math.pow((cx - 720) / 720, 2) * 110 + ((i * 29) % 72);
@@ -206,7 +246,6 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
               );
             })}
 
-            {/* Floodlight Towers */}
             {[
               { x: 118, dir: 1 },
               { x: 1322, dir: -1 },
@@ -244,10 +283,7 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
               </g>
             ))}
 
-            {/* Giant Perspective Cricket Oval Outfield */}
             <ellipse cx="720" cy="720" rx="940" ry="345" fill={grassA} stroke="#000" strokeWidth="5" />
-
-            {/* Radial mowing stripes */}
             {[-6, -4, -2, 0, 2, 4, 6].map((stripe) => (
               <polygon
                 key={stripe}
@@ -257,23 +293,17 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
               />
             ))}
 
-            {/* Boundary rope + 30-yard dashed circle */}
             <ellipse cx="720" cy="720" rx="820" ry="292" fill="none" stroke={lineCol} strokeWidth="3.5" />
             <ellipse cx="720" cy="710" rx="460" ry="158" fill="none" stroke={lineCol} strokeWidth="2.5" strokeDasharray="16 14" opacity="0.88" />
-
-            {/* Central 22-yard pitch */}
             <polygon points="668,425 772,425 896,940 544,940" fill={pitchA} stroke="#000" strokeWidth="3" />
             <polygon points="676,425 764,425 876,940 564,940" fill={pitchB} opacity="0.45" />
-
-            {/* Far & Near Creases (no duplicate background stumps!) */}
             <line x1="654" y1="454" x2="786" y2="454" stroke="#FFFFFF" strokeWidth="3" />
             <line x1="538" y1="862" x2="902" y2="862" stroke="#FFFFFF" strokeWidth="5" />
-            <line x1="564" y1="896" x2="876" y2="896" stroke="#FFFFFF" strokeWidth="3" />
           </svg>
         </div>
 
-        {/* Top HUD Strip: quick bidirectional Skills <-> About jump + live ball delivery progress meter */}
-        <div className="relative z-20 mx-auto flex w-full max-w-5xl items-center justify-between gap-3">
+        {/* Top HUD Bar */}
+        <div className="relative z-30 mx-auto flex w-full max-w-5xl items-center justify-between gap-3">
           <a
             href="#skills"
             className="inline-flex items-center gap-1.5 rounded-full border-2 border-black bg-white px-3.5 py-1 font-mono text-[11px] font-bold uppercase text-black shadow-[3px_3px_0_#000] transition hover:-translate-y-0.5"
@@ -282,16 +312,19 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
             Skills
           </a>
 
-          <div className="hidden items-center gap-2 rounded-full border-2 border-black bg-black/80 px-3.5 py-1 backdrop-blur-sm sm:flex">
-            <span className="font-mono text-[10px] font-bold tracking-wider text-white/85">
-              {progress < 0.45 ? '↑ SKILLS  //  ↓ BOWL FOR ABOUT' : 'ABOUT UNLOCKED  //  ↑ REWIND TO SKILLS'}
+          <div className="hidden items-center gap-2 rounded-full border-2 border-black bg-black/85 px-3.5 py-1 backdrop-blur-sm sm:flex">
+            <span
+              className="font-mono text-[10px] font-bold tracking-wider"
+              style={{ color: isBowled ? (goldMode ? '#FFC400' : '#44F0F6') : '#E2E8F0' }}
+            >
+              {isBowled ? 'BOWLED! // ABOUT UNLOCKED' : '↓ BOWL THE BALL INTO THE STUMPS'}
             </span>
             <div className="h-1.5 w-20 overflow-hidden rounded-full bg-white/20">
               <div
                 className="h-full rounded-full transition-[width] duration-75"
                 style={{
                   width: `${Math.round(progress * 100)}%`,
-                  backgroundColor: goldMode ? '#FFC400' : '#00E5FF',
+                  backgroundColor: isBowled ? (goldMode ? '#FF6B00' : '#FF2E63') : (goldMode ? '#FFC400' : '#00E5FF'),
                 }}
               />
             </div>
@@ -299,161 +332,219 @@ export function CricketStadiumStage({ goldMode, children }: CricketStadiumStageP
 
           <button
             type="button"
-            onClick={() => scrollToStageProgress(progress < 0.65 ? 1 : 0)}
+            onClick={() => scrollToStageProgress(isBowled ? 0 : 1)}
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-black px-3.5 py-1 font-mono text-[11px] font-bold uppercase text-black shadow-[3px_3px_0_#000] transition hover:-translate-y-0.5"
-            style={{ backgroundColor: goldMode ? '#FFC400' : '#44F0F6' }}
+            style={{ backgroundColor: isBowled ? '#FFFFFF' : (goldMode ? '#FFC400' : '#44F0F6') }}
           >
-            {progress < 0.65 ? (
+            {isBowled ? (
               <>
-                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-                Bowl About
+                <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+                Reset Stumps
               </>
             ) : (
               <>
-                <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-                Rewind Ball
+                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+                Hit Stumps
               </>
             )}
           </button>
         </div>
 
-        {/* Interactive Scroll-Linked Cricket Ball + Flanking LED Stumps & Bat */}
-        <div className="relative z-10 mx-auto my-auto flex flex-col items-center">
-          <div
-            className="flex flex-col items-center"
-            style={{
-              transform: `translate3d(${(parallax.x * 0.5).toFixed(1)}px, ${ballTranslateY.toFixed(1)}px, 0)`,
-              transition: 'transform 120ms ease-out',
-            }}
-          >
-            <div className="flex items-end justify-center gap-6 sm:gap-10">
-              {/* Left LED Stumps */}
-              <svg
-                viewBox="0 0 80 120"
-                className="hidden h-20 w-14 shrink-0 drop-shadow-[0_10px_20px_rgba(0,0,0,0.65)] sm:block"
-                aria-hidden="true"
-                style={{ opacity: 0.45 + ballPhase * 0.55 }}
-              >
-                <rect x="14" y="20" width="11" height="96" rx="4" fill={goldMode ? '#FFE08A' : '#F3D6A1'} stroke="#000" strokeWidth="3" />
-                <rect x="34" y="20" width="11" height="96" rx="4" fill={goldMode ? '#FFE08A' : '#F3D6A1'} stroke="#000" strokeWidth="3" />
-                <rect x="54" y="20" width="11" height="96" rx="4" fill={goldMode ? '#FFE08A' : '#F3D6A1'} stroke="#000" strokeWidth="3" />
-                <rect x="12" y="12" width="26" height="9" rx="4" fill={bailGlow} stroke="#000" strokeWidth="2.5" />
-                <rect x="42" y="12" width="26" height="9" rx="4" fill={bailGlow} stroke="#000" strokeWidth="2.5" />
-              </svg>
+        {/* Center Interactive Bowling & Shattering Wicket Zone */}
+        <div className="relative z-20 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center gap-3">
+          {/* Wicket Target Arena (Ball physically collides with the 3 LED stumps!) */}
+          <div className="relative flex h-[178px] w-[300px] items-center justify-center sm:h-[192px] sm:w-[340px]">
+            {/* BOWLED! Impact Flash Badge */}
+            <div
+              aria-live="polite"
+              className="pointer-events-none absolute -top-2 left-1/2 z-40 -translate-x-1/2 rounded-md border-2 border-black px-3 py-0.5 font-heavy text-sm tracking-wider uppercase shadow-[4px_4px_0_#000] transition-all duration-200"
+              style={{
+                backgroundColor: goldMode ? '#FFC400' : '#FF2E63',
+                color: goldMode ? '#000000' : '#FFFFFF',
+                opacity: impactT > 0.12 ? 1 : 0,
+                transform: `translate(-50%, ${((1 - impactEase) * 14).toFixed(1)}px) rotate(-4deg) scale(${(0.75 + impactEase * 0.3).toFixed(2)})`,
+              }}
+            >
+              {isBowled ? 'BOWLED!' : ''}
+            </div>
 
-              {/* Draggable & Scroll-Spinning Stitched Cricket Ball */}
-              <div
-                onPointerDown={handleBallPointerDown}
-                onPointerMove={handleBallPointerMove}
-                onPointerUp={handleBallPointerUp}
-                onPointerCancel={handleBallPointerUp}
-                onClick={() => scrollToStageProgress(progress < 0.65 ? 1 : 0)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    scrollToStageProgress(progress < 0.65 ? 1 : 0);
-                  }
-                }}
-                aria-label="Interactive cricket ball: drag or scroll down to reveal About, up to rewind to Skills"
-                title="Scroll or drag the ball up/down"
-                className="relative flex h-28 w-28 cursor-grab items-center justify-center active:cursor-grabbing sm:h-36 sm:w-36"
-                style={{
-                  transform: `scale(${ballScale.toFixed(3)})`,
-                }}
-              >
-                {/* Glow Aura */}
+            {/* Radial Shockwave Ring & Sparks on Impact */}
+            {impactT > 0 && (
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
                 <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-8 rounded-full blur-2xl"
+                  className="h-28 w-28 rounded-full border-4"
                   style={{
-                    opacity: 0.55 + ballPhase * 0.45,
-                    background: goldMode
-                      ? 'radial-gradient(circle, rgba(255,196,0,0.72) 0%, rgba(255,102,0,0.28) 55%, transparent 75%)'
-                      : 'radial-gradient(circle, rgba(255,40,60,0.5) 0%, rgba(43,71,255,0.3) 58%, transparent 75%)',
+                    borderColor: bailGlow,
+                    opacity: Math.max(0, 1 - impactT * 0.95),
+                    transform: `scale(${(0.5 + impactEase * 2.15).toFixed(2)})`,
                   }}
                 />
-
-                {/* Golden Flames & Rising Sparks in Gold Mode */}
-                {goldMode && (
-                  <svg
-                    viewBox="0 0 220 220"
-                    className="cricket-flame pointer-events-none absolute -inset-6 h-[calc(100%+48px)] w-[calc(100%+48px)]"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M110 8 C148 56 196 86 184 148 C176 186 146 206 110 206 C74 206 44 186 36 148 C24 86 72 56 110 8 Z"
-                      fill="rgba(255, 136, 0, 0.36)"
+                {Array.from({ length: 10 }).map((_, i) => {
+                  const angle = (i / 10) * Math.PI * 2;
+                  const dist = 36 + impactEase * 82;
+                  const sx = Math.cos(angle) * dist;
+                  const sy = Math.sin(angle) * dist;
+                  return (
+                    <span
+                      key={i}
+                      className="absolute h-2.5 w-2.5 rounded-full border border-black"
+                      style={{
+                        backgroundColor: i % 2 === 0 ? bailGlow : '#FFFFFF',
+                        opacity: Math.max(0, 1 - impactT * 0.88),
+                        transform: `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px) scale(${(1.1 - impactT * 0.7).toFixed(2)})`,
+                      }}
                     />
-                    <path
-                      d="M110 24 C138 66 174 96 164 148 C158 176 136 194 110 194 C84 194 62 176 56 148 C46 96 82 66 110 24 Z"
-                      fill="rgba(255, 214, 51, 0.45)"
-                    />
-                    <circle className="spark-dot" cx="56" cy="48" r="3.5" fill="#FFF3A1" />
-                    <circle className="spark-dot" cx="164" cy="40" r="3" fill="#FFC400" style={{ animationDelay: '0.6s' }} />
-                    <circle className="spark-dot" cx="92" cy="22" r="2.5" fill="#FFFFFF" style={{ animationDelay: '1.1s' }} />
-                    <circle className="spark-dot" cx="142" cy="26" r="3" fill="#FFE066" style={{ animationDelay: '1.5s' }} />
-                  </svg>
-                )}
+                  );
+                })}
+              </div>
+            )}
 
-                {/* Spinning Leather Ball */}
+            {/* 3 SHATTERING LED STUMPS + 2 FLYING BAILS */}
+            <svg
+              viewBox="0 0 260 180"
+              className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-visible drop-shadow-[0_12px_20px_rgba(0,0,0,0.65)]"
+              aria-hidden="true"
+            >
+              {/* Left Stump */}
+              <g
+                style={{
+                  transform: `translate(${leftStumpX.toFixed(1)}px, ${leftStumpY.toFixed(1)}px) rotate(${leftStumpRot.toFixed(1)}deg)`,
+                  transformOrigin: '104px 160px',
+                }}
+              >
+                <rect x="97" y="54" width="14" height="106" rx="5" fill={stumpFill} stroke="#000" strokeWidth="3.5" />
+                <rect x="97" y="54" width="14" height="12" rx="4" fill={bailGlow} stroke="#000" strokeWidth="2.5" />
+              </g>
+
+              {/* Middle Stump (target of the bowling ball!) */}
+              <g
+                style={{
+                  transform: `translate(${midStumpX.toFixed(1)}px, ${midStumpY.toFixed(1)}px) rotate(${midStumpRot.toFixed(1)}deg)`,
+                  transformOrigin: '130px 160px',
+                }}
+              >
+                <rect x="123" y="54" width="14" height="106" rx="5" fill={stumpFill} stroke="#000" strokeWidth="3.5" />
+                <rect x="123" y="54" width="14" height="12" rx="4" fill={bailGlow} stroke="#000" strokeWidth="2.5" />
+              </g>
+
+              {/* Right Stump */}
+              <g
+                style={{
+                  transform: `translate(${rightStumpX.toFixed(1)}px, ${rightStumpY.toFixed(1)}px) rotate(${rightStumpRot.toFixed(1)}deg)`,
+                  transformOrigin: '156px 160px',
+                }}
+              >
+                <rect x="149" y="54" width="14" height="106" rx="5" fill={stumpFill} stroke="#000" strokeWidth="3.5" />
+                <rect x="149" y="54" width="14" height="12" rx="4" fill={bailGlow} stroke="#000" strokeWidth="2.5" />
+              </g>
+
+              {/* Left Bail (launches & spins wildly on impact!) */}
+              <g
+                style={{
+                  transform: `translate(${leftBailX.toFixed(1)}px, ${leftBailY.toFixed(1)}px) rotate(${leftBailRot.toFixed(1)}deg)`,
+                  transformOrigin: '115px 48px',
+                }}
+              >
+                <rect x="98" y="42" width="31" height="11" rx="5" fill={bailGlow} stroke="#000" strokeWidth="3" />
+              </g>
+
+              {/* Right Bail (launches & spins wildly on impact!) */}
+              <g
+                style={{
+                  transform: `translate(${rightBailX.toFixed(1)}px, ${rightBailY.toFixed(1)}px) rotate(${rightBailRot.toFixed(1)}deg)`,
+                  transformOrigin: '146px 48px',
+                }}
+              >
+                <rect x="131" y="42" width="31" height="11" rx="5" fill={bailGlow} stroke="#000" strokeWidth="3" />
+              </g>
+            </svg>
+
+            {/* Interactive Bowling Cricket Ball (races straight into the middle stump!) */}
+            <div
+              onPointerDown={handleBallPointerDown}
+              onPointerMove={handleBallPointerMove}
+              onPointerUp={handleBallPointerUp}
+              onPointerCancel={handleBallPointerUp}
+              onClick={() => scrollToStageProgress(isBowled ? 0 : 1)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  scrollToStageProgress(isBowled ? 0 : 1);
+                }
+              }}
+              aria-label="Interactive cricket ball: scroll or drag down to bowl into the stumps and reveal About; up to rewind to Skills"
+              title="Scroll, click, or drag the ball to bowl the stumps!"
+              className="relative z-20 flex h-24 w-24 cursor-grab items-center justify-center active:cursor-grabbing sm:h-28 sm:w-28"
+              style={{
+                transform: `translate3d(${(parallax.x * 0.35).toFixed(1)}px, ${ballY.toFixed(1)}px, 0) scale(${ballScale.toFixed(3)})`,
+              }}
+            >
+              {/* Aura */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-6 rounded-full blur-xl"
+                style={{
+                  background: isBowled
+                    ? `radial-gradient(circle, ${bailGlow}99 0%, transparent 72%)`
+                    : goldMode
+                      ? 'radial-gradient(circle, rgba(255,196,0,0.7) 0%, transparent 72%)'
+                      : 'radial-gradient(circle, rgba(255,40,60,0.5) 0%, transparent 72%)',
+                }}
+              />
+
+              {goldMode && (
                 <svg
-                  viewBox="0 0 200 200"
-                  className="pointer-events-none relative z-10 h-full w-full drop-shadow-[0_16px_28px_rgba(0,0,0,0.65)]"
-                  style={{ transform: `rotate(${ballRotate.toFixed(1)}deg)` }}
+                  viewBox="0 0 220 220"
+                  className="cricket-flame pointer-events-none absolute -inset-5 h-[calc(100%+40px)] w-[calc(100%+40px)]"
                   aria-hidden="true"
                 >
-                  <defs>
-                    <radialGradient id="cb-sphere" cx="34%" cy="30%" r="68%">
-                      <stop offset="0%" stopColor={ballHighlight} />
-                      <stop offset="46%" stopColor={ballPrimary} />
-                      <stop offset="100%" stopColor={ballDark} />
-                    </radialGradient>
-                    <clipPath id="cb-clip">
-                      <circle cx="100" cy="100" r="84" />
-                    </clipPath>
-                  </defs>
-                  <circle cx="100" cy="100" r="86" fill="#000" />
-                  <circle cx="100" cy="100" r="83" fill="url(#cb-sphere)" />
-                  <g clipPath="url(#cb-clip)" transform="rotate(-24 100 100)">
-                    <rect x="88" y="4" width="24" height="192" fill="rgba(0,0,0,0.18)" />
-                    <line x1="94" y1="6" x2="94" y2="194" stroke={seamColor} strokeWidth="3.5" strokeDasharray="8 6" />
-                    <line x1="100" y1="6" x2="100" y2="194" stroke={seamColor} strokeWidth="2" opacity="0.65" />
-                    <line x1="106" y1="6" x2="106" y2="194" stroke={seamColor} strokeWidth="3.5" strokeDasharray="8 6" />
-                    <line x1="87" y1="6" x2="87" y2="194" stroke={seamColor} strokeWidth="2" strokeDasharray="5 7" opacity="0.8" />
-                    <line x1="113" y1="6" x2="113" y2="194" stroke={seamColor} strokeWidth="2" strokeDasharray="5 7" opacity="0.8" />
-                  </g>
-                  <ellipse cx="68" cy="60" rx="22" ry="12" transform="rotate(-32 68 60)" fill="#FFFFFF" fillOpacity="0.34" />
+                  <path
+                    d="M110 10 C148 56 196 86 184 148 C176 186 146 206 110 206 C74 206 44 186 36 148 C24 86 72 56 110 10 Z"
+                    fill="rgba(255, 136, 0, 0.36)"
+                  />
+                  <circle className="spark-dot" cx="56" cy="48" r="3.5" fill="#FFF3A1" />
+                  <circle className="spark-dot" cx="164" cy="40" r="3" fill="#FFC400" style={{ animationDelay: '0.6s' }} />
                 </svg>
-              </div>
+              )}
 
-              {/* Right Cricket Bat */}
               <svg
-                viewBox="0 0 80 120"
-                className="hidden h-20 w-14 shrink-0 rotate-[18deg] drop-shadow-[0_10px_20px_rgba(0,0,0,0.65)] sm:block"
+                viewBox="0 0 200 200"
+                className="pointer-events-none relative z-10 h-full w-full drop-shadow-[0_14px_26px_rgba(0,0,0,0.7)]"
+                style={{ transform: `rotate(${ballRotate.toFixed(1)}deg)` }}
                 aria-hidden="true"
-                style={{ opacity: 0.45 + ballPhase * 0.55 }}
               >
-                <rect x="33" y="6" width="14" height="36" rx="5" fill="#111" stroke="#000" strokeWidth="3" />
-                <line x1="33" y1="16" x2="47" y2="16" stroke={bailGlow} strokeWidth="2.5" />
-                <line x1="33" y1="24" x2="47" y2="24" stroke={bailGlow} strokeWidth="2.5" />
-                <line x1="33" y1="32" x2="47" y2="32" stroke={bailGlow} strokeWidth="2.5" />
-                <rect x="20" y="38" width="40" height="74" rx="8" fill={goldMode ? '#FFE08A' : '#E5C48D'} stroke="#000" strokeWidth="3" />
-                <line x1="40" y1="42" x2="40" y2="108" stroke="rgba(0,0,0,0.22)" strokeWidth="2.5" />
-                <rect x="24" y="60" width="32" height="18" rx="3" fill={goldMode ? '#1A1200' : '#2B47FF'} stroke="#000" strokeWidth="2" />
+                <defs>
+                  <radialGradient id="cb-sphere" cx="34%" cy="30%" r="68%">
+                    <stop offset="0%" stopColor={ballHighlight} />
+                    <stop offset="46%" stopColor={ballPrimary} />
+                    <stop offset="100%" stopColor={ballDark} />
+                  </radialGradient>
+                  <clipPath id="cb-clip">
+                    <circle cx="100" cy="100" r="84" />
+                  </clipPath>
+                </defs>
+                <circle cx="100" cy="100" r="86" fill="#000" />
+                <circle cx="100" cy="100" r="83" fill="url(#cb-sphere)" />
+                <g clipPath="url(#cb-clip)" transform="rotate(-24 100 100)">
+                  <rect x="88" y="4" width="24" height="192" fill="rgba(0,0,0,0.18)" />
+                  <line x1="94" y1="6" x2="94" y2="194" stroke={seamColor} strokeWidth="3.5" strokeDasharray="8 6" />
+                  <line x1="100" y1="6" x2="100" y2="194" stroke={seamColor} strokeWidth="2" opacity="0.65" />
+                  <line x1="106" y1="6" x2="106" y2="194" stroke={seamColor} strokeWidth="3.5" strokeDasharray="8 6" />
+                </g>
+                <ellipse cx="68" cy="60" rx="22" ry="12" transform="rotate(-32 68 60)" fill="#FFFFFF" fillOpacity="0.34" />
               </svg>
             </div>
           </div>
 
-          {/* Foreground Jumbotron ABOUT Card sliding cleanly up on scroll */}
+          {/* Crisp ABOUT Jumbotron Card — cleanly revealed right out of the wicket impact */}
           <div
-            className="relative z-20 mt-4 w-full max-w-4xl pb-6"
+            className="relative z-20 w-full max-w-4xl"
             style={{
-              opacity: cardOpacity,
+              opacity: cardT,
               transform: `translate3d(0, ${cardTranslateY.toFixed(1)}px, 0) scale(${cardScale.toFixed(3)})`,
-              transition: 'opacity 100ms linear',
-              pointerEvents: cardPhase > 0.35 ? 'auto' : 'none',
+              pointerEvents: cardT > 0.3 ? 'auto' : 'none',
             }}
           >
             {children}
