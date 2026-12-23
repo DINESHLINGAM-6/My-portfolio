@@ -1,33 +1,18 @@
-import { useRef, useState, type ChangeEvent, type MouseEvent } from 'react';
-import { Upload, X } from 'lucide-react';
+import { useState, type MouseEvent } from 'react';
 import { PROFILE, type ThemeId } from '../data/portfolio';
-
-const STORAGE_KEY = 'dinesh_editorial_avatar_v3';
 
 interface HeroCharacterSlotProps {
   theme: ThemeId;
 }
 
 /**
- * Displays Dineshlingam's custom 3D character portrait (/avatar.png) with live
- * 3D cursor tilt parallax, theme-matched rim lighting, and floating developer
- * badges (`</>`, `0x`). Includes an optional Upload button so he can preview
- * any updated photo or 3D render directly in the browser.
+ * Displays Dineshlingam's custom adult 3D character portrait (/avatar.jpg) with
+ * live 3D cursor tilt parallax, theme-matched badges (`</>`, `0x`), and a crisp
+ * nameplate.
  */
 export function HeroCharacterSlot({ theme }: HeroCharacterSlotProps) {
-  const [avatarUrl, setAvatarUrl] = useState<string>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) return saved;
-    } catch {
-      // ignore
-    }
-    return PROFILE.avatarPath || '';
-  });
   const [imgFailed, setImgFailed] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-  const [notice, setNotice] = useState('');
-  const inputRef = useRef<HTMLInputElement>(null);
 
   const handleMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -37,45 +22,6 @@ export function HeroCharacterSlot({ theme }: HeroCharacterSlotProps) {
   };
 
   const resetTilt = () => setTilt({ rx: 0, ry: 0 });
-
-  const handleFile = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      setNotice('Choose a PNG, JPG, or WebP image.');
-      return;
-    }
-    if (file.size > 4 * 1024 * 1024) {
-      setNotice('Please use an image under 4 MB.');
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = typeof reader.result === 'string' ? reader.result : '';
-      if (!result) return;
-      setImgFailed(false);
-      setAvatarUrl(result);
-      try {
-        localStorage.setItem(STORAGE_KEY, result);
-        setNotice('Saved in this browser.');
-      } catch {
-        setNotice('Loaded preview.');
-      }
-      window.setTimeout(() => setNotice(''), 2800);
-    };
-    reader.readAsDataURL(file);
-    e.target.value = '';
-  };
-
-  const handleClear = () => {
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // ignore
-    }
-    setImgFailed(false);
-    setAvatarUrl(PROFILE.avatarPath || '');
-  };
 
   const badgeColors: Record<ThemeId, { a: string; b: string }> = {
     cobalt: { a: '#44F0F6', b: '#FFFFFF' },
@@ -87,7 +33,7 @@ export function HeroCharacterSlot({ theme }: HeroCharacterSlotProps) {
 
   return (
     <div
-      className="relative flex h-full w-full flex-col items-center justify-end pt-6 pb-8 lg:pb-10"
+      className="relative flex h-full w-full flex-col items-center justify-center py-8 lg:py-12"
       onMouseMove={handleMove}
       onMouseLeave={resetTilt}
       style={{ perspective: '1000px' }}
@@ -118,20 +64,19 @@ export function HeroCharacterSlot({ theme }: HeroCharacterSlotProps) {
 
         {/* 3D Character Portrait Card */}
         <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] border-[3px] border-black bg-[#0b1020] shadow-[12px_12px_0_#000]">
-          {avatarUrl && !imgFailed ? (
+          {PROFILE.avatarPath && !imgFailed ? (
             <>
               <img
-                src={avatarUrl}
+                src={PROFILE.avatarPath}
                 alt="Custom 3D character portrait of Dineshlingam"
                 onError={() => setImgFailed(true)}
                 className="h-full w-full object-cover object-top"
               />
-              {/* Subtle theme-matched ambient sheen */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
-                  background: `linear-gradient(180deg, transparent 62%, rgba(0,0,0,0.48) 100%)`,
+                  background: 'linear-gradient(180deg, transparent 62%, rgba(0,0,0,0.48) 100%)',
                 }}
               />
             </>
@@ -140,9 +85,6 @@ export function HeroCharacterSlot({ theme }: HeroCharacterSlotProps) {
               <span className="font-heavy text-7xl" style={{ color: colors.a }}>
                 DL
               </span>
-              <p className="mt-3 font-mono text-xs text-white/75">
-                Loading 3D character portrait...
-              </p>
             </div>
           )}
 
@@ -163,45 +105,6 @@ export function HeroCharacterSlot({ theme }: HeroCharacterSlotProps) {
           </div>
         </div>
       </div>
-
-      {/* Upload control neatly below the card (never blocking his face/suit!) */}
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-        <input
-          ref={inputRef}
-          type="file"
-          accept="image/png,image/jpeg,image/webp,image/gif"
-          onChange={handleFile}
-          className="sr-only"
-          id="hero-avatar-upload"
-        />
-        <button
-          type="button"
-          onClick={() => inputRef.current?.click()}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border-2 border-black bg-white px-3.5 py-1.5 font-mono text-[11px] font-semibold text-black shadow-[3px_3px_0_#000] transition hover:-translate-y-0.5"
-        >
-          <Upload className="h-3.5 w-3.5" aria-hidden="true" />
-          Upload Photo / Swap Avatar
-        </button>
-        {avatarUrl !== PROFILE.avatarPath && (
-          <button
-            type="button"
-            onClick={handleClear}
-            aria-label="Reset to custom 3D character"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white text-black shadow-[2px_2px_0_#000]"
-          >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        )}
-      </div>
-
-      {notice && (
-        <span
-          role="status"
-          className="mt-2 rounded border border-black bg-white px-2.5 py-0.5 font-mono text-[11px] font-semibold text-black"
-        >
-          {notice}
-        </span>
-      )}
     </div>
   );
 }
