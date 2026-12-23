@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -28,6 +28,7 @@ import { ProjectVisual } from './components/ProjectVisual';
 import { SkillsLanyardRail } from './components/SkillsLanyardRail';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { ContactForm } from './components/ContactForm';
+import { CricketStadiumStage } from './components/CricketStadiumStage';
 
 export default function App() {
   const [goldMode, setGoldMode] = useState<boolean>(() => {
@@ -42,7 +43,6 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>('All');
   const [slideIndex, setSlideIndex] = useState(0);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [cubeTilt, setCubeTilt] = useState({ rx: -4, ry: 0 });
   const [creditCopied, setCreditCopied] = useState(false);
 
   // Sync Gold Mode class on <html>
@@ -92,13 +92,6 @@ export default function App() {
   };
   const goNext = () => {
     setSlideIndex((prev) => (prev + 1) % filteredProjects.length);
-  };
-
-  const handleAboutPointerMove = (e: MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setCubeTilt({ rx: -4 - py * 6, ry: px * 9 });
   };
 
   const handleCopyCredit = async () => {
@@ -324,10 +317,12 @@ export default function App() {
                       ) : (
                         <a
                           href={`mailto:${PROFILE.email}`}
+                          aria-label={`Send email to ${PROFILE.email}`}
+                          title={PROFILE.email}
                           className="inline-flex items-center gap-1.5 rounded border border-black bg-white/85 px-3 py-1 font-mono text-xs font-semibold text-black hover:bg-white"
                         >
                           <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                          {PROFILE.email}
+                          Mail
                         </a>
                       )}
                     </div>
@@ -630,38 +625,9 @@ export default function App() {
             <SkillsLanyardRail />
           </section>
 
-          {/* E. ABOUT SECTION — 3D CSS-perspective stage + crisp white Jumbotron card */}
-          <section
-            id="about"
-            aria-labelledby="about-heading"
-            onMouseMove={handleAboutPointerMove}
-            onMouseLeave={() => setCubeTilt({ rx: -4, ry: 0 })}
-            className="cube-stage relative min-h-[700px] bg-[var(--brand-wall-a)] px-5 py-24 sm:px-8 lg:py-32"
-          >
-            {/* 3D Perspective Room Walls & Grid Floor */}
-            <div
-              aria-hidden="true"
-              className="cube-room pointer-events-none absolute inset-0"
-              style={{
-                transform: `rotateX(${cubeTilt.rx.toFixed(2)}deg) rotateY(${cubeTilt.ry.toFixed(2)}deg)`,
-              }}
-            >
-              <div className="cube-wall-back absolute inset-0" />
-              <div className="cube-floor absolute right-[-15%] bottom-[-18%] left-[-15%] h-[58%] border-t-4 border-[var(--brand-line)] opacity-95" />
-              {/* Center glowing geometric node core on the pitch floor */}
-              <div
-                className="absolute bottom-[10%] left-1/2 h-16 w-16 -translate-x-1/2 rounded-full border-4 border-black shadow-[0_0_40px_var(--brand-glow)]"
-                style={{ backgroundColor: 'var(--brand-ball)' }}
-              />
-              {/* Pitch markings */}
-              <div
-                className="absolute bottom-[7%] left-1/2 h-36 w-36 -translate-x-1/2 rounded-full border-2"
-                style={{ borderColor: 'var(--brand-line)' }}
-              />
-            </div>
-
-            {/* Centered Floating White Jumbotron Card */}
-            <div className="relative z-10 mx-auto max-w-4xl overflow-hidden rounded-[22px] border-2 border-black bg-[var(--brand-paper)] shadow-[12px_12px_0_#000]">
+          {/* E. ABOUT SECTION — Floodlit Night-Match Cricket Stadium + crisp white Jumbotron card */}
+          <CricketStadiumStage goldMode={goldMode}>
+            <div className="mx-auto max-w-4xl overflow-hidden rounded-[22px] border-2 border-black bg-[var(--brand-paper)] shadow-[12px_12px_0_#000]">
               <div className="grid gap-8 p-7 sm:p-10 md:grid-cols-[0.75fr_1.25fr] md:items-center">
                 <div>
                   <h2
@@ -699,7 +665,7 @@ export default function App() {
                       <p className="font-condensed text-xs font-bold uppercase tracking-[0.16em] text-black/60">
                         Graduation Year
                       </p>
-                      <span className="placeholder-pill mt-1 inline-block">{PROFILE.graduationYear}</span>
+                      <p className="mt-0.5 text-sm font-bold text-black">{PROFILE.graduationYear}</p>
                     </div>
                   </div>
                 </div>
@@ -731,7 +697,7 @@ export default function App() {
                 </div>
               </div>
             </div>
-          </section>
+          </CricketStadiumStage>
 
           {/* Optional Experience & Achievements — strictly hidden while empty ([ADD]) */}
           {EXPERIENCES.length > 0 && (

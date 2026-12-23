@@ -15,7 +15,6 @@ npm run dev
 
 Update [`src/data/portfolio.ts`](src/data/portfolio.ts):
 
-- `graduationYear`: `[YEAR]`
 - Each project's `role`: `[YOUR CONTRIBUTION]`
 - Live URLs marked `[URL]` on **Blockchain Food Trace** and **Pulmo-Track**
 - `EXPERIENCES`: `[ADD]` (stays hidden until you add an entry)

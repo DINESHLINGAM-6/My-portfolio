@@ -48,7 +48,7 @@ export const PROFILE = {
     'Final-year B.Tech CSE (Blockchain Technology) student at SRM Institute of Science and Technology, Chennai. I build full-stack web apps, smart contract prototypes, AI dashboards, and automated container workflows.',
   degree: 'B.Tech CSE (Blockchain Technology)',
   university: 'SRM Institute of Science and Technology, Chennai',
-  graduationYear: '[YEAR]',
+  graduationYear: '2027',
   targetRoles: ['SWE', 'SDE', 'AI Developer', 'Blockchain Developer'],
   availability: 'OPEN TO INTERNSHIPS → FULL-TIME',
   aboutBio:

@@ -296,3 +296,59 @@ html[data-reduced-motion="true"] .gold-beam {
   background: rgba(255, 255, 255, 0.65);
   color: #000000;
 }
+
+/* Cricket ball slow spin + Gold Mode flame/sparks */
+@keyframes ballFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(12deg);
+  }
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06, 1.1) translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkRise {
+  0% {
+    transform: translateY(18px) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-28px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.cricket-ball-spin {
+  animation: ballFloat 6.5s ease-in-out infinite;
+}
+
+.cricket-flame {
+  animation: flameFlicker 1.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.spark-dot {
+  animation: sparkRise 2.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cricket-ball-spin,
+  .cricket-flame,
+  .spark-dot {
+    animation: none !important;
+  }
+}
