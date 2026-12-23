@@ -103,7 +103,6 @@ html[data-theme="coral"] {
 .site-shell {
   min-height: calc(100vh - var(--frame-size) * 2);
   background: var(--brand-bg);
-  transition: background-color 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .font-heavy {
