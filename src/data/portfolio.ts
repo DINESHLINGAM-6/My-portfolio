@@ -128,12 +128,12 @@ export const PROJECTS: ProjectItem[] = [
       'UPI-to-stablecoin bridge prototype (India Blockchain Forum / Drunix Hackathon with Citi, CHL-7007) with QR payments, OCR/OTP KYC verification, real-time sockets, and Ethereum Sepolia settlement.',
     problem:
       'Bridging instant Indian UPI payment rails with Web3 stablecoin (USDT/USDC) liquidity typically faces slow settlement windows, high remittance friction, and complex wallet/KYC onboarding.',
-    role: 'Team Contributor [CONFIRM SPECIFIC ROLE]',
-    roleIsPlaceholder: true,
+    role: 'Team Contributor — Collaborated on the StablePay hackathon prototype (UPI-to-stablecoin bridge).',
+    roleIsPlaceholder: false,
     categories: ['Blockchain', 'Web'],
     tech: ['React', 'TypeScript', 'Three.js', 'Node.js', 'Express', 'Supabase', 'Ethers.js', 'Hardhat', 'Socket.io'],
     repoUrl: 'https://github.com/madhan175/stable-pay',
-    liveUrl: 'https://stable-pay-21.vercel.app',
+    liveUrl: 'https://stable-pay-frontend-alpha.vercel.app/',
     screenshotPath: `${import.meta.env.BASE_URL}screenshots/stablepay.png`,
     screenshotAlt: 'StablePay 2.0 interface preview showing UPI-to-stablecoin QR payment, KYC verification, and Sepolia swap flow',
     highlights: [
@@ -158,7 +158,6 @@ export const PROJECTS: ProjectItem[] = [
     categories: ['Blockchain', 'Web'],
     tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Stacks', 'Clarity', 'Clarinet', 'Leather Wallet'],
     repoUrl: 'https://github.com/DINESHLINGAM-6/Food_Supply-Chain',
-    liveUrl: 'https://drive.google.com/file/d/1WzDrXYHwIPeKnvQz5kV8rw7hdpq3pIA7/view?usp=drivesdk',
     screenshotPath: `${import.meta.env.BASE_URL}screenshots/food-trace.png`,
     screenshotAlt: 'Blockchain Food Trace interface preview showing farm-to-table stages on Stacks',
     highlights: [
@@ -183,8 +182,6 @@ export const PROJECTS: ProjectItem[] = [
     categories: ['AI', 'Web'],
     tech: ['React', 'TypeScript', 'Vite', 'shadcn/ui', 'FastAPI', 'MongoDB', 'Streamlit', 'Agno', 'Gemini API'],
     repoUrl: 'https://github.com/DINESHLINGAM-6/Pulmo-track',
-    liveUrl: '[URL]',
-    liveIsPlaceholder: true,
     screenshotPath: `${import.meta.env.BASE_URL}screenshots/pulmo-track.png`,
     screenshotAlt: 'Pulmo-Track dashboard preview showing pollution alerts, reports, doctor visits, timeline, and Gemini AI agent',
     highlights: [

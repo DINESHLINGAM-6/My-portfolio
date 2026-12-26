@@ -182,10 +182,6 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
                 Live Site
               </a>
             )}
-
-            {project.liveIsPlaceholder && (
-              <span className="placeholder-pill">Live: {project.liveUrl}</span>
-            )}
           </div>
 
           <button

@@ -495,10 +495,6 @@ export function WorkShowcase({
                           Live
                         </a>
                       )}
-
-                      {activeProject.liveIsPlaceholder && (
-                        <span className="placeholder-pill">Live: {activeProject.liveUrl}</span>
-                      )}
                     </div>
 
                     <span className="font-heavy text-2xl text-black">
