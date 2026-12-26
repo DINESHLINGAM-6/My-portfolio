@@ -25,7 +25,7 @@ const THEME_PERSONAS: Record<
     labelA: '{}',
     labelB: 'DEV',
     roleTag: 'BUILDER',
-    alt: 'Dineshlingam in matte-black and gold-trimmed tech jacket holding a sleek developer laptop',
+    alt: 'Dineshlingam in zipped matte-black tech hoodie and developer cap adjusting glasses under warm golden rim lighting',
   },
   violet: {
     src: `${import.meta.env.BASE_URL}avatar-violet.jpg`,
@@ -117,6 +117,16 @@ export function HeroCharacterSlot({ theme }: HeroCharacterSlotProps) {
             />
           ))}
 
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+            style={{
+              opacity: theme === 'gold' ? 1 : 0,
+              background:
+                'radial-gradient(circle at 86% 24%, rgba(255,176,0,0.34) 0%, transparent 56%), radial-gradient(circle at 12% 76%, rgba(255,140,0,0.22) 0%, transparent 52%)',
+              mixBlendMode: 'screen',
+            }}
+          />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 transition-opacity duration-500"
