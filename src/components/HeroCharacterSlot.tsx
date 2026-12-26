@@ -22,19 +22,19 @@ const THEME_PERSONAS: Record<
     src: `${import.meta.env.BASE_URL}avatar-gold.jpg`,
     badgeA: '#FFE066',
     badgeB: '#FFFDF5',
-    labelA: '🏏',
-    labelB: '07',
-    roleTag: 'CRICKET',
-    alt: 'Dineshlingam in black and gold cricket jersey inside golden stadium lighting',
+    labelA: '{}',
+    labelB: 'DEV',
+    roleTag: 'BUILDER',
+    alt: 'Dineshlingam in matte-black and gold-trimmed tech jacket holding a sleek developer laptop',
   },
   violet: {
     src: `${import.meta.env.BASE_URL}avatar-violet.jpg`,
     badgeA: '#F0ABFC',
     badgeB: '#FFFFFF',
-    labelA: '♞',
-    labelB: 'E4',
-    roleTag: 'STRATEGIST',
-    alt: 'Dineshlingam in black blazer and turtleneck holding a chess knight piece',
+    labelA: 'AI',
+    labelB: 'API',
+    roleTag: 'FULL-STACK',
+    alt: 'Dineshlingam in dark tech hoodie and developer cap holding a 0x mug under violet lighting',
   },
   midnight: {
     src: `${import.meta.env.BASE_URL}avatar-midnight.jpg`,
@@ -117,6 +117,16 @@ export function HeroCharacterSlot({ theme }: HeroCharacterSlotProps) {
             />
           ))}
 
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+            style={{
+              opacity: theme === 'violet' ? 1 : 0,
+              background:
+                'radial-gradient(circle at 85% 22%, rgba(168,85,247,0.34) 0%, transparent 55%), radial-gradient(circle at 12% 70%, rgba(124,58,237,0.28) 0%, transparent 52%)',
+              mixBlendMode: 'screen',
+            }}
+          />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
