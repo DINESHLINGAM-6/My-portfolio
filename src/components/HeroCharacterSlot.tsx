@@ -16,7 +16,7 @@ const THEME_PERSONAS: Record<
     labelA: '</>',
     labelB: 'SWE',
     roleTag: 'ENGINEER',
-    alt: 'Dineshlingam in cobalt blue and black tech bomber jacket with arms folded',
+    alt: '3D character of Dineshlingam sitting with headphones typing on a laptop beside a glowing cyan cube',
   },
   gold: {
     src: `${import.meta.env.BASE_URL}avatar-gold.jpg`,
@@ -25,7 +25,7 @@ const THEME_PERSONAS: Record<
     labelA: '{}',
     labelB: 'DEV',
     roleTag: 'BUILDER',
-    alt: 'Dineshlingam in zipped matte-black tech hoodie and developer cap adjusting glasses under warm golden rim lighting',
+    alt: '3D character of Dineshlingam standing in a matte-black and gold bomber jacket holding an espresso mug beside a golden wireframe cube',
   },
   violet: {
     src: `${import.meta.env.BASE_URL}avatar-violet.jpg`,
@@ -34,7 +34,7 @@ const THEME_PERSONAS: Record<
     labelA: 'AI',
     labelB: 'API',
     roleTag: 'FULL-STACK',
-    alt: 'Dineshlingam in dark tech hoodie and developer cap holding a 0x mug under violet lighting',
+    alt: '3D character of Dineshlingam seated with crossed arms and neck headphones beside a glowing violet icosahedron node',
   },
   midnight: {
     src: `${import.meta.env.BASE_URL}avatar-midnight.jpg`,
@@ -43,7 +43,7 @@ const THEME_PERSONAS: Record<
     labelA: '0x',
     labelB: 'SOL',
     roleTag: 'WEB3 DEV',
-    alt: 'Dineshlingam wearing a developer cap and tech hoodie adjusting glasses under cyan rim light',
+    alt: '3D character of Dineshlingam in a developer cap and cyan-piped hoodie adjusting glasses beside interlocking blockchain cubes',
   },
 };
 
@@ -117,26 +117,6 @@ export function HeroCharacterSlot({ theme }: HeroCharacterSlotProps) {
             />
           ))}
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 transition-opacity duration-500"
-            style={{
-              opacity: theme === 'gold' ? 1 : 0,
-              background:
-                'radial-gradient(circle at 86% 24%, rgba(255,176,0,0.34) 0%, transparent 56%), radial-gradient(circle at 12% 76%, rgba(255,140,0,0.22) 0%, transparent 52%)',
-              mixBlendMode: 'screen',
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 transition-opacity duration-500"
-            style={{
-              opacity: theme === 'violet' ? 1 : 0,
-              background:
-                'radial-gradient(circle at 85% 22%, rgba(168,85,247,0.34) 0%, transparent 55%), radial-gradient(circle at 12% 70%, rgba(124,58,237,0.28) 0%, transparent 52%)',
-              mixBlendMode: 'screen',
-            }}
-          />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
